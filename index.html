@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ethereal Aurora — 수채화 오로라 유리 생일카드</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Refined Korean & English Editorial Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <style>
+    :root {
+      --text-primary: #2d2638;
+      --text-secondary: #594f69;
+      --text-muted: #7f7491;
+      --glass-bg: rgba(255, 255, 255, 0.34);
+      --glass-bg-inner: rgba(255, 255, 255, 0.44);
+      --glass-border: rgba(255, 255, 255, 0.62);
+      --glass-highlight: rgba(255, 255, 255, 0.85);
+      --accent-glow: rgba(216, 174, 211, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary);
+      user-select: none;
+    }
+
+    /* Fullscreen Dynamic Watercolor Aurora Canvas */
+    #auroraCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Subtle Watercolor Cold-Press Paper Texture Overlay */
+    .watercolor-paper-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.24;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)'/%3E%3C/svg%3E");
+    }
+
+    /* Soft Luminous Vignette */
+    .ethereal-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 45%, transparent 52%, rgba(255, 255, 255, 0.22) 100%);
+    }
+
+    /* Interactive Light Particle Overlay Canvas */
+    #particleCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 25;
+      pointer-events: none;
+    }
+
+    /* Typography Helpers */
+    .font-serif-en {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-serif-kr {
+      font-family: 'Noto Serif KR', serif;
+    }
+
+    /* Main Centered Stage */
+    .stage-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      min-height: 100dvh;
+      padding: 28px 18px 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      perspective: 1400px;
+    }
+
+    /* Floating Frosted Glass Card Wrapper with 3D Tilt */
+    .glass-card-wrapper {
+      width: 100%;
+      max-width: 440px;
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), max-width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: cardFloatIdle 6.5s ease-in-out infinite;
+    }
+
+    .glass-card-wrapper.is-opened {
+      max-width: 490px;
+    }
+
+    @keyframes cardFloatIdle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* Frosted Glass Surface */
+    .frosted-glass-surface {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.52) 0%,
+        rgba(255, 255, 255, 0.28) 55%,
+        rgba(255, 255, 255, 0.42) 100%
+      );
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border-radius: 28px;
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 24px 60px -12px rgba(68, 52, 92, 0.16),
+        0 8px 24px -6px rgba(68, 52, 92, 0.08),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.85),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.35);
+      overflow: hidden;
+      transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Specular Sheen Reflection across Glass */
+    .glass-specular-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at var(--sheen-x, 30%) var(--sheen-y, 20%),
+        rgba(255, 255, 255, 0.45) 0%,
+        rgba(255, 255, 255, 0.1) 35%,
+        transparent 70%
+      );
+      z-index: 2;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Cover View */
+    .card-cover-view {
+      position: relative;
+      z-index: 5;
+      padding: 54px 32px 48px;
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      cursor: pointer;
+      transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-cover-view.hidden-state {
+      display: none;
+    }
+
+    /* Luminous Pearl & Celestial Emblem */
+    .celestial-emblem {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0 12px;
+    }
+
+    .emblem-halo {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.88) 0%, rgba(255, 240, 248, 0.3) 55%, transparent 75%);
+      animation: haloPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.75; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    /* Touch Prompt Pill */
+    .touch-prompt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.46);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 4px 16px rgba(92, 74, 118, 0.08);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.03em;
+      animation: promptBreath 3s ease-in-out infinite;
+    }
+
+    @keyframes promptBreath {
+      0%, 100% { transform: translateY(0); opacity: 0.82; }
+      50% { transform: translateY(-3px); opacity: 1; }
+    }
+
+    /* Opened Inner Letter View */
+    .card-opened-view {
+      position: relative;
+      z-index: 5;
+      padding: 34px 26px 36px;
+      display: none;
+      opacity: 0;
+      transform: translateY(18px) scale(0.98);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (min-width: 640px) {
+      .card-opened-view {
+        padding: 42px 38px 42px;
+      }
+    }
+
+    .card-opened-view.active {
+      display: block;
+    }
+
+    .card-opened-view.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Luminous Memory Frame inside Opened Card */
+    .luminous-memory-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow:
+        0 10px 28px rgba(74, 58, 99, 0.1),
+        inset 0 0 24px rgba(255, 255, 255, 0.65);
+      margin-bottom: 24px;
+    }
+
+    .luminous-memory-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+
+    .luminous-memory-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .memory-soft-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 22px rgba(255, 255, 255, 0.55);
+      background: radial-gradient(circle at center, transparent 62%, rgba(255, 250, 255, 0.28) 100%);
+    }
+
+    /* Letter Message Body */
+    .letter-message-body {
+      font-family: 'Noto Serif KR', serif;
+      font-weight: 400;
+      font-size: 0.96rem;
+      line-height: 2.05;
+      color: #2f283b;
+      white-space: pre-line;
+      word-break: keep-all;
+      user-select: text;
+    }
+
+    @media (min-width: 640px) {
+      .letter-message-body {
+        font-size: 1.02rem;
+        line-height: 2.15;
+      }
+    }
+
+    /* Top-right Subtle Sound Toggle Button */
+    .sound-corner-btn {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 45;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.46);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 6px 20px rgba(72, 56, 96, 0.12);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .sound-corner-btn:hover {
+      background: rgba(255, 255, 255, 0.74);
+      transform: translateY(-1px);
+    }
+
+    .music-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .music-bars span {
+      width: 2px;
+      background: #876aa8;
+      border-radius: 2px;
+      animation: musicWave 1.1s ease-in-out infinite;
+    }
+
+    .music-bars span:nth-child(1) { height: 6px; animation-delay: 0s; }
+    .music-bars span:nth-child(2) { height: 11px; animation-delay: 0.25s; }
+    .music-bars span:nth-child(3) { height: 8px; animation-delay: 0.5s; }
+
+    .music-bars.paused span {
+      animation: none;
+      height: 4px;
+      opacity: 0.45;
+    }
+
+    @keyframes musicWave {
+      0%, 100% { height: 4px; }
+      50% { height: 12px; }
+    }
+
+    .sound-corner-btn:hover {
+      background: rgba(255, 255, 255, 0.68);
+      transform: scale(1.05);
+    }
+
+    /* Floating Glass Pill Toolbar at Bottom */
+    .glass-toolbar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.48);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow:
+        0 12px 32px rgba(68, 52, 92, 0.14),
+        inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      max-width: calc(100vw - 24px);
+      overflow-x: auto;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .glass-toolbar.ui-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 24px);
+    }
+
+    .toolbar-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 9999px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .toolbar-pill-btn:hover {
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .toolbar-pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .toolbar-pill-btn.primary-glow {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(246, 234, 248, 0.78));
+      box-shadow: 0 2px 10px rgba(138, 108, 168, 0.14);
+      font-weight: 600;
+    }
+
+    /* Exit Clean Preview Floating Pill */
+    .exit-clean-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 40;
+      padding: 8px 15px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.42);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .exit-clean-btn.visible {
+      opacity: 0.85;
+      pointer-events: auto;
+    }
+
+    .exit-clean-btn.visible:hover {
+      opacity: 1;
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    /* Customize Glass Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(34, 26, 48, 0.34);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-glass-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      border-radius: 26px;
+      padding: 24px 22px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.92), rgba(250, 246, 255, 0.86));
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 24px 64px rgba(52, 38, 74, 0.24);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .glass-input,
+    .glass-textarea {
+      width: 100%;
+      border-radius: 12px;
+      padding: 10px 13px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(186, 170, 206, 0.5);
+      font-family: 'Noto Serif KR', serif;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .glass-input:focus,
+    .glass-textarea:focus {
+      border-color: #a98bc7;
+      box-shadow: 0 0 0 3px rgba(182, 152, 212, 0.22);
+      background: #ffffff;
+    }
+
+    /* Palette & Music Selector Options */
+    .palette-option,
+    .music-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .palette-option.selected,
+    .music-option.selected {
+      border-color: #8c6ba8;
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(124, 94, 152, 0.16);
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-glass-sheet {
+      width: 100%;
+      max-width: 460px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      border-radius: 26px;
+      padding: 26px 24px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.86), rgba(250, 246, 255, 0.78));
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 24px 64px rgba(52, 38, 74, 0.22);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .glass-input,
+    .glass-textarea {
+      width: 100%;
+      border-radius: 12px;
+      padding: 10px 13px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(186, 170, 206, 0.45);
+      font-family: 'Noto Serif KR', serif;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .glass-input:focus,
+    .glass-textarea:focus {
+      border-color: #a98bc7;
+      box-shadow: 0 0 0 3px rgba(182, 152, 212, 0.2);
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    /* Palette Selector Swatches */
+    .palette-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .palette-option.selected {
+      border-color: #8c6ba8;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 14px rgba(124, 94, 152, 0.15);
+    }
+
+    .swatch-dots {
+      display: flex;
+      align-items: center;
+    }
+
+    .swatch-dots span {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid #fff;
+      margin-left: -4px;
+    }
+
+    .swatch-dots span:first-child {
+      margin-left: 0;
+    }
+
+    /* Toast Message */
+    .glass-toast {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translate(-50%, -16px);
+      z-index: 60;
+      padding: 9px 18px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 10px 28px rgba(68, 52, 92, 0.15);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s ease;
+    }
+
+    .glass-toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Dreamy Watercolor Aurora Canvas -->
+  <canvas id="auroraCanvas"></canvas>
+  <div class="watercolor-paper-grain"></div>
+  <div class="ethereal-vignette"></div>
+
+  <!-- 2. Interactive Light Particle Canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="glassToast" class="glass-toast"></div>
+
+  <!-- Top-right Subtle Sound Toggle -->
+  <button id="soundCornerBtn" type="button" class="sound-corner-btn" aria-label="배경음악 켜기/끄기" title="배경음악 켜기/끄기">
+    <div id="musicBars" class="music-bars paused">
+      <span></span><span></span><span></span>
+    </div>
+    <span id="soundStatusText">BGM 꺼짐</span>
+  </button>
+
+  <!-- Main Stage -->
+  <main class="stage-container">
+
+    <!-- Floating Frosted Glass Card -->
+    <div id="glassCardWrapper" class="glass-card-wrapper">
+      <div id="frostedGlassCard" class="frosted-glass-surface">
+        <!-- Specular Light Reflection Layer -->
+        <div id="glassSheen" class="glass-specular-sheen"></div>
+
+        <!-- STATE A: COVER VIEW -->
+        <section id="cardCoverView" class="card-cover-view" role="button" tabindex="0" aria-label="생일카드 커버 — 터치해서 열기">
+          <div class="w-full">
+            <p class="font-serif-en italic text-xs sm:text-sm tracking-[0.28em] text-[#6d6082] uppercase">
+              A Luminous Wish For You
+            </p>
+          </div>
+
+          <!-- Center Glowing Pearl & Celestial Ring Emblem -->
+          <div class="flex flex-col items-center my-4">
+            <div class="celestial-emblem">
+              <div class="emblem-halo"></div>
+              <svg viewBox="0 0 120 120" class="w-24 h-24 relative z-10" fill="none">
+                <defs>
+                  <radialGradient id="pearlCore" cx="36%" cy="32%" r="65%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="45%" stop-color="#fdf6fb" />
+                    <stop offset="80%" stop-color="#eadcf2" />
+                    <stop offset="100%" stop-color="#d5c2e3" />
+                  </radialGradient>
+                  <linearGradient id="ringShimmer" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                    <stop offset="50%" stop-color="#f2d5e8" stop-opacity="0.75" />
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0.9" />
+                  </linearGradient>
+                </defs>
+                <!-- Delicate Orbital Rings -->
+                <circle cx="60" cy="60" r="46" stroke="url(#ringShimmer)" stroke-width="1" stroke-dasharray="3 3" />
+                <ellipse cx="60" cy="60" rx="52" ry="22" transform="rotate(-24 60 60)" stroke="url(#ringShimmer)" stroke-width="1.1" />
+                <ellipse cx="60" cy="60" rx="52" ry="22" transform="rotate(24 60 60)" stroke="url(#ringShimmer)" stroke-width="0.9" opacity="0.7" />
+                <!-- Iridescent Pearl Sphere -->
+                <circle cx="60" cy="60" r="22" fill="url(#pearlCore)" />
+                <circle cx="53" cy="52" r="5" fill="#ffffff" opacity="0.9" />
+                <!-- Four-point Star Sparkles -->
+                <path d="M60 10 L61.8 16.2 L68 18 L61.8 19.8 L60 26 L58.2 19.8 L52 18 L58.2 16.2 Z" fill="#ffffff" opacity="0.92" />
+                <path d="M98 44 L99 47.5 L102.5 48.5 L99 49.5 L98 53 L97 49.5 L93.5 48.5 L97 47.5 Z" fill="#ffffff" opacity="0.8" />
+                <path d="M23 72 L24 75.5 L27.5 76.5 L24 77.5 L23 81 L22 77.5 L18.5 76.5 L22 75.5 Z" fill="#ffffff" opacity="0.8" />
+              </svg>
+            </div>
+
+            <h1 id="coverTitle" class="font-serif-en font-normal text-3xl sm:text-4xl text-[#2b2338] tracking-wide mt-2">
+              Happy Birthday
+            </h1>
+
+            <div class="w-12 h-[1px] bg-gradient-to-r from-transparent via-[#9b89b3]/60 to-transparent my-3.5"></div>
+
+            <p id="coverRecipient" class="font-serif-kr font-medium text-base sm:text-lg text-[#3d334d] tracking-wide">
+              To. 사랑하는 너에게
+            </p>
+          </div>
+
+          <!-- Touch Prompt -->
+          <div>
+            <span class="touch-prompt-pill">
+              <svg class="w-3.5 h-3.5 text-[#8a6fa8]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.2 8.8L21 11L14.2 13.2L12 20L9.8 13.2L3 11L9.8 8.8L12 2Z" />
+              </svg>
+              <span>카드를 터치해 마음을 열어보세요</span>
+            </span>
+          </div>
+        </section>
+
+        <!-- STATE B: OPENED INNER LETTER VIEW -->
+        <article id="cardOpenedView" class="card-opened-view" aria-label="생일 축하 유리 편지지">
+          <!-- Top Header Row -->
+          <div class="flex items-center justify-between border-b border-white/55 pb-3.5 mb-5">
+            <span id="openedTitle" class="font-serif-en italic text-xl sm:text-2xl text-[#4a3963]">
+              Happy Birthday
+            </span>
+            <span id="openedDateStamp" class="font-serif-en text-xs sm:text-sm tracking-[0.2em] text-[#6d6082]">
+              2026. 12. 02
+            </span>
+          </div>
+
+          <!-- Luminous Memory Frame (Default Ethereal Light-Halo SVG or Uploaded Photo) -->
+          <div class="luminous-memory-frame">
+            <div id="defaultHaloArt" class="w-full h-full relative flex items-center justify-center">
+              <svg viewBox="0 0 600 375" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <radialGradient id="etherealAura" cx="50%" cy="48%" r="55%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                    <stop offset="32%" stop-color="#fbe4f0" stop-opacity="0.72" />
+                    <stop offset="68%" stop-color="#dfd7f5" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#cbe7e8" stop-opacity="0.25" />
+                  </radialGradient>
+                  <linearGradient id="waterHorizon" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65" />
+                    <stop offset="100%" stop-color="#e4d8f7" stop-opacity="0.2" />
+                  </linearGradient>
+                </defs>
+                <rect width="600" height="375" fill="url(#etherealAura)" />
+                <!-- Soft Floating Bokeh Orbs -->
+                <circle cx="150" cy="115" r="46" fill="#ffffff" opacity="0.45" />
+                <circle cx="455" cy="105" r="54" fill="#f7d9ea" opacity="0.45" />
+                <circle cx="420" cy="260" r="38" fill="#d4eff0" opacity="0.5" />
+                <circle cx="185" cy="255" r="42" fill="#e5d9fa" opacity="0.45" />
+                <!-- Concentric Light Halo Rings -->
+                <circle cx="300" cy="182" r="88" stroke="#ffffff" stroke-width="1.4" fill="none" opacity="0.85" />
+                <circle cx="300" cy="182" r="64" stroke="#ffffff" stroke-width="0.9" stroke-dasharray="4 4" fill="none" opacity="0.8" />
+                <!-- Gentle Wave Curves -->
+                <path d="M60 280 Q180 245 300 280 T540 280" stroke="url(#waterHorizon)" stroke-width="1.6" fill="none" />
+                <path d="M90 302 Q210 272 330 302 T520 302" stroke="url(#waterHorizon)" stroke-width="1.2" fill="none" opacity="0.7" />
+                <!-- Center Starlight -->
+                <path d="M300 144 L305 177 L338 182 L305 187 L300 220 L295 187 L262 182 L295 177 Z" fill="#ffffff" opacity="0.95" />
+                <text x="300" y="252" text-anchor="middle" fill="#5e4f73" font-family="Cormorant Garamond, serif" font-style="italic" font-size="21" letter-spacing="3.5">
+                  May your days shimmer softly
+                </text>
+              </svg>
+            </div>
+            <img id="uploadedMemoryImg" src="" alt="소중한 추억 사진" class="hidden" />
+            <div class="memory-soft-vignette"></div>
+          </div>
+
+          <!-- Recipient Greeting Line -->
+          <p id="openedRecipientLine" class="font-serif-kr font-semibold text-base sm:text-lg text-[#2e253b] mb-3.5">
+            To. 사랑하는 너에게
+          </p>
+
+          <!-- Heartfelt Message Body -->
+          <div id="openedLetterBody" class="letter-message-body mb-7">맑은 물결 위로 은은한 빛이 번지듯,
+네가 머무는 모든 순간이 부드럽고 따뜻한 색채로 물들기를 바라.
+
+바쁜 일상 속에서도 문득 고개를 들었을 때
+너를 응원하는 다정한 빛들이 늘 곁에 반짝이고 있다는 걸 기억해 줘.
+
+오늘 하루, 세상에서 가장 아름다운 축복이 너에게 닿기를.
+생일을 진심으로 축하해.</div>
+
+          <!-- Signature Footer -->
+          <div class="flex items-end justify-between pt-4 border-t border-white/55">
+            <div class="flex items-center gap-1.5 text-[#7a6b91]">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" opacity="0.75">
+                <path d="M12 2L13.8 8.2L20 10L13.8 11.8L12 18L10.2 11.8L4 10L10.2 8.2L12 2Z" />
+              </svg>
+              <span class="font-serif-en italic text-xs tracking-wider">Always by your side</span>
+            </div>
+
+            <div class="text-right">
+              <span class="block font-serif-en italic text-xs text-[#73648a]">From.</span>
+              <span id="openedSenderName" class="font-serif-kr font-semibold text-sm sm:text-base text-[#2b2338]">
+                너의 빛나는 날들을 응원하는 마음이
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Minimal Floating Glass Pill Toolbar -->
+  <nav id="glassToolbar" class="glass-toolbar" aria-label="생일카드 도구 모음">
+    <button id="btnCustomize" type="button" class="toolbar-pill-btn primary-glow">
+      <svg class="w-3.5 h-3.5 text-[#6d548c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+      </svg>
+      <span>편지 꾸미기</span>
+    </button>
+
+    <button id="btnCopyShareLink" type="button" class="toolbar-pill-btn">
+      <svg class="w-3.5 h-3.5 text-[#6d548c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+      </svg>
+      <span>편지 링크 복사</span>
+    </button>
+
+    <button id="btnCloseCard" type="button" class="toolbar-pill-btn hidden">
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+      <span>커버로</span>
+    </button>
+
+    <button id="btnCleanPreview" type="button" class="toolbar-pill-btn">
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+        <circle cx="12" cy="12" r="3" />
+      </svg>
+      <span>UI 숨기기</span>
+    </button>
+  </nav>
+
+  <!-- Subtle Exit Clean View Button -->
+  <button id="btnExitClean" type="button" class="exit-clean-btn">
+    도구 모음 다시 보기
+  </button>
+
+  <!-- Customization Drawer / Modal -->
+  <div id="customizeModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="customizeModalTitle">
+    <div class="modal-glass-sheet">
+      <div class="flex items-center justify-between border-b border-[#d6c9e6]/70 pb-3.5 mb-4">
+        <div>
+          <h2 id="customizeModalTitle" class="font-serif-kr font-bold text-lg text-[#2b2338]">
+            오로라 편지 꾸미기
+          </h2>
+          <p class="text-xs text-[#73648a] mt-0.5">수정 후 '편지 링크 복사'를 누르면 문구와 음악이 함께 공유돼요</p>
+        </div>
+        <button id="btnCloseModal" type="button" class="p-2 rounded-full text-[#6a5b80] hover:bg-white/70 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="cardCustomizeForm" class="space-y-4">
+        <!-- Aurora Palette Selector -->
+        <div>
+          <span class="field-label">1. 수채화 오로라 컬러 테마</span>
+          <div class="grid grid-cols-3 gap-2" id="paletteSelector">
+            <button type="button" class="palette-option selected" data-palette="mistyPearl">
+              <div class="swatch-dots">
+                <span style="background:#f5d5e0"></span>
+                <span style="background:#dcd3f2"></span>
+                <span style="background:#cbe8e5"></span>
+              </div>
+              <span class="text-xs font-medium text-[#372d47]">로즈 펄</span>
+            </button>
+
+            <button type="button" class="palette-option" data-palette="moonlitTide">
+              <div class="swatch-dots">
+                <span style="background:#c5e4f3"></span>
+                <span style="background:#d6daf7"></span>
+                <span style="background:#bce8df"></span>
+              </div>
+              <span class="text-xs font-medium text-[#372d47]">문릿 타이드</span>
+            </button>
+
+            <button type="button" class="palette-option" data-palette="champagneStardust">
+              <div class="swatch-dots">
+                <span style="background:#f9e2d2"></span>
+                <span style="background:#f5d3e2"></span>
+                <span style="background:#f3ebd3"></span>
+              </div>
+              <span class="text-xs font-medium text-[#372d47]">샴페인 스타</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ambient Music Selector -->
+        <div>
+          <span class="field-label">2. 배경 오르골 선율 선택</span>
+          <div class="grid grid-cols-2 gap-2" id="musicSelector">
+            <button type="button" class="music-option selected" data-music="birthdayMusicBox">
+              <svg class="w-4 h-4 text-[#876aa8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+              </svg>
+              <span class="text-xs font-medium text-[#372d47]">잔잔한 생일 오르골</span>
+            </button>
+
+            <button type="button" class="music-option" data-music="nocturnalArpeggio">
+              <svg class="w-4 h-4 text-[#876aa8] shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.2 8.8L21 11L14.2 13.2L12 20L9.8 13.2L3 11L9.8 8.8L12 2Z" />
+              </svg>
+              <span class="text-xs font-medium text-[#372d47]">몽환적 밤의 선율</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="fieldTitle" class="field-label">카드 영문 타이틀</label>
+            <input id="fieldTitle" type="text" class="glass-input font-serif-en text-base" value="Happy Birthday" maxlength="32" />
+          </div>
+          <div>
+            <label for="fieldDate" class="field-label">날짜 스탬프</label>
+            <input id="fieldDate" type="text" class="glass-input font-serif-en" value="2026. 12. 02" maxlength="24" />
+          </div>
+        </div>
+
+        <div>
+          <label for="fieldRecipient" class="field-label">받는 사람 (To.)</label>
+          <input id="fieldRecipient" type="text" class="glass-input" value="To. 사랑하는 너에게" maxlength="32" />
+        </div>
+
+        <div>
+          <label for="fieldBody" class="field-label">생일 축하 편지 내용</label>
+          <textarea id="fieldBody" rows="4" class="glass-textarea">맑은 물결 위로 은은한 빛이 번지듯,
+네가 머무는 모든 순간이 부드럽고 따뜻한 색채로 물들기를 바라.
+
+바쁜 일상 속에서도 문득 고개를 들었을 때
+너를 응원하는 다정한 빛들이 늘 곁에 반짝이고 있다는 걸 기억해 줘.
+
+오늘 하루, 세상에서 가장 아름다운 축복이 너에게 닿기를.
+생일을 진심으로 축하해.</textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="fieldSender" class="field-label">보내는 사람 (From.)</label>
+            <input id="fieldSender" type="text" class="glass-input" value="너의 빛나는 날들을 응원하는 마음이" maxlength="30" />
+          </div>
+          <div>
+            <label for="fieldImageUrl" class="field-label">사진 이미지 주소 URL (선택)</label>
+            <input id="fieldImageUrl" type="url" class="glass-input text-xs" placeholder="비워두면 빛 일러스트 표시" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#d6c9e6]/70">
+          <button type="button" id="btnModalCopyLink" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-white text-[#5d477a] border border-[#cbb8e0] hover:bg-[#f7f2fc] transition inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            <span>편지 링크 복사</span>
+          </button>
+
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-[#876aa8] to-[#a87ca6] text-white shadow-md hover:opacity-95 transition">
+            적용하고 편지 보기
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Fallback Link Copy Modal (If iframe blocks clipboard API) -->
+  <div id="shareLinkModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="modal-glass-sheet max-w-md">
+      <div class="flex items-center justify-between border-b border-[#d6c9e6]/70 pb-3 mb-4">
+        <h3 id="shareModalTitle" class="font-serif-kr font-bold text-base text-[#2b2338]">
+          편지가 담긴 전용 공유 링크
+        </h3>
+        <button id="btnCloseShareModal" type="button" class="p-1.5 rounded-full text-[#6a5b80] hover:bg-white/70">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <p class="text-xs text-[#594f69] leading-relaxed mb-3">
+        아래 주소에는 작성하신 편지 문구, 색상 테마, 배경음악 설정이 모두 압축되어 있습니다. 상대방이 이 링크를 열면 수정 버튼 없이 완성된 편지만 보입니다.
+      </p>
+      <input id="shareUrlInput" type="text" readonly class="glass-input text-xs font-mono mb-3" />
+      <div class="flex justify-end gap-2">
+        <button id="btnManualCopy" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#876aa8] text-white hover:opacity-95">
+          주소 복사하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Ethereal Watercolor Aurora & Interactive Light Particle Birthday Card
+     * Includes URL Hash Serialization & Web Audio API Ambient Music Box
+     */
+    (function () {
+      const PALETTES = {
+        mistyPearl: {
+          baseBg: '#f7f3fa',
+          blobs: [
+            { color: 'rgba(244, 194, 212, 0.62)', rScale: 0.58, speed: 0.00055, phase: 0.2 },
+            { color: 'rgba(211, 198, 242, 0.64)', rScale: 0.62, speed: 0.00045, phase: 1.8 },
+            { color: 'rgba(195, 232, 228, 0.58)', rScale: 0.55, speed: 0.00062, phase: 3.4 },
+            { color: 'rgba(252, 238, 245, 0.72)', rScale: 0.50, speed: 0.00048, phase: 4.9 },
+            { color: 'rgba(224, 210, 248, 0.52)', rScale: 0.48, speed: 0.00070, phase: 2.5 }
+          ],
+          particleColors: ['#ffffff', '#ffe6f2', '#e9dcff', '#fff5d6', '#d8f7f5']
+        },
+        moonlitTide: {
+          baseBg: '#f1f7fa',
+          blobs: [
+            { color: 'rgba(182, 222, 242, 0.64)', rScale: 0.62, speed: 0.00052, phase: 0.5 },
+            { color: 'rgba(205, 212, 247, 0.60)', rScale: 0.58, speed: 0.00044, phase: 2.1 },
+            { color: 'rgba(184, 235, 224, 0.62)', rScale: 0.56, speed: 0.00060, phase: 3.7 },
+            { color: 'rgba(236, 247, 252, 0.75)', rScale: 0.50, speed: 0.00048, phase: 5.1 },
+            { color: 'rgba(198, 228, 248, 0.52)', rScale: 0.46, speed: 0.00066, phase: 1.3 }
+          ],
+          particleColors: ['#ffffff', '#dff5ff', '#e4e8ff', '#d6fff6', '#fff8e3']
+        },
+        champagneStardust: {
+          baseBg: '#fbf6f2',
+          blobs: [
+            { color: 'rgba(249, 214, 192, 0.64)', rScale: 0.60, speed: 0.00054, phase: 0.8 },
+            { color: 'rgba(245, 198, 218, 0.60)', rScale: 0.58, speed: 0.00046, phase: 2.3 },
+            { color: 'rgba(244, 232, 198, 0.65)', rScale: 0.55, speed: 0.00058, phase: 3.9 },
+            { color: 'rgba(255, 248, 240, 0.75)', rScale: 0.50, speed: 0.00050, phase: 5.4 },
+            { color: 'rgba(238, 208, 232, 0.50)', rScale: 0.48, speed: 0.00068, phase: 1.6 }
+          ],
+          particleColors: ['#ffffff', '#fff0d4', '#ffe0ec', '#fffae6', '#f2e0ff']
+        }
+      };
+
+      // Card State
+      const cardState = {
+        palette: 'mistyPearl',
+        music: 'birthdayMusicBox',
+        title: 'Happy Birthday',
+        date: '2026. 12. 02',
+        recipient: 'To. 사랑하는 너에게',
+        body: `맑은 물결 위로 은은한 빛이 번지듯,\n네가 머무는 모든 순간이 부드럽고 따뜻한 색채로 물들기를 바라.\n\n바쁜 일상 속에서도 문득 고개를 들었을 때\n너를 응원하는 다정한 빛들이 늘 곁에 반짝이고 있다는 걸 기억해 줘.\n\n오늘 하루, 세상에서 가장 아름다운 축복이 너에게 닿기를.\n생일을 진심으로 축하해.`,
+        sender: '너의 빛나는 날들을 응원하는 마음이',
+        imageUrl: ''
+      };
+
+      let isCardOpened = false;
+      let isMusicPlaying = false;
+      let audioCtx = null;
+      let melodyTimer = null;
+      let noteStepIndex = 0;
+
+      // DOM Elements
+      const auroraCanvas = document.getElementById('auroraCanvas');
+      const auroraCtx = auroraCanvas.getContext('2d');
+      const particleCanvas = document.getElementById('particleCanvas');
+      const pCtx = particleCanvas.getContext('2d');
+
+      const glassCardWrapper = document.getElementById('glassCardWrapper');
+      const frostedGlassCard = document.getElementById('frostedGlassCard');
+      const glassSheen = document.getElementById('glassSheen');
+      const cardCoverView = document.getElementById('cardCoverView');
+      const cardOpenedView = document.getElementById('cardOpenedView');
+
+      const btnCustomize = document.getElementById('btnCustomize');
+      const btnCopyShareLink = document.getElementById('btnCopyShareLink');
+      const btnCloseCard = document.getElementById('btnCloseCard');
+      const btnCleanPreview = document.getElementById('btnCleanPreview');
+      const btnExitClean = document.getElementById('btnExitClean');
+      const glassToolbar = document.getElementById('glassToolbar');
+
+      const soundCornerBtn = document.getElementById('soundCornerBtn');
+      const musicBars = document.getElementById('musicBars');
+      const soundStatusText = document.getElementById('soundStatusText');
+      const glassToast = document.getElementById('glassToast');
+
+      const customizeModal = document.getElementById('customizeModal');
+      const btnCloseModal = document.getElementById('btnCloseModal');
+      const cardCustomizeForm = document.getElementById('cardCustomizeForm');
+      const btnModalCopyLink = document.getElementById('btnModalCopyLink');
+      const paletteButtons = document.querySelectorAll('.palette-option');
+      const musicButtons = document.querySelectorAll('.music-option');
+
+      const shareLinkModal = document.getElementById('shareLinkModal');
+      const btnCloseShareModal = document.getElementById('btnCloseShareModal');
+      const shareUrlInput = document.getElementById('shareUrlInput');
+      const btnManualCopy = document.getElementById('btnManualCopy');
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+
+      function resizeCanvases() {
+        width = auroraCanvas.width = particleCanvas.width = window.innerWidth;
+        height = auroraCanvas.height = particleCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvases);
+      resizeCanvases();
+
+      // 1. URL Hash Encode & Decode (UTF-8 Safe Base64)
+      function encodeStateToHash(state) {
+        const compact = {
+          p: state.palette,
+          m: state.music,
+          t: state.title,
+          d: state.date,
+          r: state.recipient,
+          b: state.body,
+          s: state.sender,
+          i: state.imageUrl
+        };
+        const jsonStr = JSON.stringify(compact);
+        const bytes = new TextEncoder().encode(jsonStr);
+        let binStr = '';
+        for (let i = 0; i < bytes.length; i++) {
+          binStr += String.fromCharCode(bytes[i]);
+        }
+        return btoa(binStr).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function decodeHashToState(hashStr) {
+        try {
+          let b64 = hashStr.replace(/-/g, '+').replace(/_/g, '/');
+          while (b64.length % 4) b64 += '=';
+          const binStr = atob(b64);
+          const bytes = new Uint8Array(binStr.length);
+          for (let i = 0; i < binStr.length; i++) {
+            bytes[i] = binStr.charCodeAt(i);
+          }
+          const jsonStr = new TextDecoder().decode(bytes);
+          const parsed = JSON.parse(jsonStr);
+          return {
+            palette: PALETTES[parsed.p] ? parsed.p : 'mistyPearl',
+            music: parsed.m === 'nocturnalArpeggio' ? 'nocturnalArpeggio' : 'birthdayMusicBox',
+            title: parsed.t || 'Happy Birthday',
+            date: parsed.d || '2026. 12. 02',
+            recipient: parsed.r || 'To. 사랑하는 너에게',
+            body: parsed.b || cardState.body,
+            sender: parsed.s || '너의 빛나는 날들을 응원하는 마음이',
+            imageUrl: parsed.i || ''
+          };
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function applyStateToDOM() {
+        document.getElementById('coverTitle').textContent = cardState.title;
+        document.getElementById('openedTitle').textContent = cardState.title;
+        document.getElementById('openedDateStamp').textContent = cardState.date;
+        document.getElementById('coverRecipient').textContent = cardState.recipient;
+        document.getElementById('openedRecipientLine').textContent = cardState.recipient;
+        document.getElementById('openedLetterBody').textContent = cardState.body;
+        document.getElementById('openedSenderName').textContent = cardState.sender;
+
+        // Image or Default Ethereal Halo Art
+        const uploadedMemoryImg = document.getElementById('uploadedMemoryImg');
+        const defaultHaloArt = document.getElementById('defaultHaloArt');
+        if (cardState.imageUrl && cardState.imageUrl.trim() !== '') {
+          uploadedMemoryImg.src = cardState.imageUrl.trim();
+          uploadedMemoryImg.onerror = () => {
+            uploadedMemoryImg.classList.add('hidden');
+            defaultHaloArt.classList.remove('hidden');
+          };
+          uploadedMemoryImg.classList.remove('hidden');
+          defaultHaloArt.classList.add('hidden');
+        } else {
+          uploadedMemoryImg.src = '';
+          uploadedMemoryImg.classList.add('hidden');
+          defaultHaloArt.classList.remove('hidden');
+        }
+
+        // Sync form inputs
+        document.getElementById('fieldTitle').value = cardState.title;
+        document.getElementById('fieldDate').value = cardState.date;
+        document.getElementById('fieldRecipient').value = cardState.recipient;
+        document.getElementById('fieldBody').value = cardState.body;
+        document.getElementById('fieldSender').value = cardState.sender;
+        document.getElementById('fieldImageUrl').value = cardState.imageUrl;
+
+        paletteButtons.forEach((b) => {
+          b.classList.toggle('selected', b.dataset.palette === cardState.palette);
+        });
+        musicButtons.forEach((b) => {
+          b.classList.toggle('selected', b.dataset.music === cardState.music);
+        });
+
+        initAmbientParticles();
+      }
+
+      // 2. Watercolor Aurora Renderer
+      function renderAurora(time) {
+        const palette = PALETTES[cardState.palette] || PALETTES.mistyPearl;
+        auroraCtx.fillStyle = palette.baseBg;
+        auroraCtx.fillRect(0, 0, width, height);
+
+        const minDim = Math.max(width, height);
+        palette.blobs.forEach((blob, idx) => {
+          const t = time * blob.speed + blob.phase;
+          const cx = width * (0.5 + 0.28 * Math.sin(t * 1.1 + idx));
+          const cy = height * (0.48 + 0.26 * Math.cos(t * 0.9 + idx * 1.3));
+          const radius = minDim * blob.rScale * (0.92 + 0.1 * Math.sin(t * 1.4));
+
+          const grad = auroraCtx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+          grad.addColorStop(0, blob.color);
+          grad.addColorStop(0.55, blob.color.replace(/[\d.]+\)$/, '0.24)'));
+          grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+          auroraCtx.fillStyle = grad;
+          auroraCtx.beginPath();
+          auroraCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+          auroraCtx.fill();
+        });
+
+        requestAnimationFrame(renderAurora);
+      }
+
+      // 3. Light Particle System
+      const ambientParticles = [];
+      const burstParticles = [];
+
+      function initAmbientParticles() {
+        ambientParticles.length = 0;
+        const count = Math.min(46, Math.floor((width * height) / 22000) + 20);
+        for (let i = 0; i < count; i++) {
+          ambientParticles.push(createAmbientParticle(true));
+        }
+      }
+
+      function createAmbientParticle(randomY) {
+        const colors = (PALETTES[cardState.palette] || PALETTES.mistyPearl).particleColors;
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : height + 20,
+          size: Math.random() * 4.5 + 1.8,
+          vy: -(Math.random() * 0.35 + 0.12),
+          vx: (Math.random() - 0.5) * 0.25,
+          wobblePhase: Math.random() * Math.PI * 2,
+          wobbleSpeed: Math.random() * 0.02 + 0.008,
+          alpha: Math.random() * 0.55 + 0.25,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        };
+      }
+
+      function spawnLightBurst(x, y, count = 16, spreadSpeed = 2.6) {
+        const colors = (PALETTES[cardState.palette] || PALETTES.mistyPearl).particleColors;
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = (Math.random() * 0.8 + 0.2) * spreadSpeed;
+          burstParticles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.45,
+            size: Math.random() * 5.2 + 2.0,
+            life: 1.0,
+            decay: Math.random() * 0.016 + 0.011,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            isStar: Math.random() > 0.65
+          });
+        }
+      }
+
+      function drawStarShape(ctx, x, y, r, alpha, color) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        for (let i = 0; i < 4; i++) {
+          const angle = (i * Math.PI) / 2;
+          ctx.lineTo(Math.cos(angle) * r * 1.9, Math.sin(angle) * r * 1.9);
+          ctx.lineTo(Math.cos(angle + Math.PI / 4) * r * 0.45, Math.sin(angle + Math.PI / 4) * r * 0.45);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function renderParticles() {
+        pCtx.clearRect(0, 0, width, height);
+        pCtx.globalCompositeOperation = 'lighter';
+
+        for (let i = 0; i < ambientParticles.length; i++) {
+          const p = ambientParticles[i];
+          p.wobblePhase += p.wobbleSpeed;
+          p.x += p.vx + Math.sin(p.wobblePhase) * 0.25;
+          p.y += p.vy;
+
+          if (p.y < -20) {
+            ambientParticles[i] = createAmbientParticle(false);
+            continue;
+          }
+
+          const twinkle = p.alpha * (0.7 + 0.3 * Math.sin(p.wobblePhase * 1.6));
+          const grad = pCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 2.4);
+          grad.addColorStop(0, '#ffffff');
+          grad.addColorStop(0.4, p.color);
+          grad.addColorStop(1, 'rgba(255,255,255,0)');
+
+          pCtx.globalAlpha = twinkle;
+          pCtx.fillStyle = grad;
+          pCtx.beginPath();
+          pCtx.arc(p.x, p.y, p.size * 2.4, 0, Math.PI * 2);
+          pCtx.fill();
+        }
+
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const bp = burstParticles[i];
+          bp.x += bp.vx;
+          bp.y += bp.vy;
+          bp.vx *= 0.97;
+          bp.vy = bp.vy * 0.97 - 0.015;
+          bp.life -= bp.decay;
+
+          if (bp.life <= 0) {
+            burstParticles.splice(i, 1);
+            continue;
+          }
+
+          const glowRadius = bp.size * 2.8 * bp.life;
+          const grad = pCtx.createRadialGradient(bp.x, bp.y, 0, bp.x, bp.y, glowRadius);
+          grad.addColorStop(0, '#ffffff');
+          grad.addColorStop(0.35, bp.color);
+          grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+          pCtx.globalAlpha = bp.life * 0.92;
+          pCtx.fillStyle = grad;
+          pCtx.beginPath();
+          pCtx.arc(bp.x, bp.y, glowRadius, 0, Math.PI * 2);
+          pCtx.fill();
+
+          if (bp.isStar) {
+            drawStarShape(pCtx, bp.x, bp.y, bp.size * 1.15 * bp.life, bp.life, '#ffffff');
+          }
+        }
+
+        pCtx.globalCompositeOperation = 'source-over';
+        pCtx.globalAlpha = 1;
+        requestAnimationFrame(renderParticles);
+      }
+
+      // 4. Synthesized Web Audio API Music Box & Nocturnal Arpeggio
+      const MELODIES = {
+        birthdayMusicBox: {
+          tempoMs: 520,
+          // Gentle Music Box arrangement of Happy Birthday in F Major
+          seq: [
+            { f: 523.25, d: 0.7 }, { f: 523.25, d: 0.4 }, { f: 587.33, d: 1.0 }, { f: 523.25, d: 1.0 }, { f: 698.46, d: 1.0 }, { f: 659.25, d: 1.8 },
+            { f: 523.25, d: 0.7 }, { f: 523.25, d: 0.4 }, { f: 587.33, d: 1.0 }, { f: 523.25, d: 1.0 }, { f: 783.99, d: 1.0 }, { f: 698.46, d: 1.8 },
+            { f: 523.25, d: 0.7 }, { f: 523.25, d: 0.4 }, { f: 1046.50, d: 1.0 }, { f: 880.00, d: 1.0 }, { f: 698.46, d: 1.0 }, { f: 659.25, d: 1.0 }, { f: 587.33, d: 1.8 },
+            { f: 932.33, d: 0.7 }, { f: 932.33, d: 0.4 }, { f: 880.00, d: 1.0 }, { f: 698.46, d: 1.0 }, { f: 783.99, d: 1.0 }, { f: 698.46, d: 2.2 }
+          ]
+        },
+        nocturnalArpeggio: {
+          tempoMs: 460,
+          // Dreamy Lydian/Major9 Harp Arpeggio
+          seq: [
+            { f: 523.25, d: 1.2 }, { f: 659.25, d: 1.2 }, { f: 783.99, d: 1.2 }, { f: 987.77, d: 1.4 },
+            { f: 1174.66, d: 1.6 }, { f: 987.77, d: 1.2 }, { f: 783.99, d: 1.2 }, { f: 659.25, d: 1.4 },
+            { f: 440.00, d: 1.2 }, { f: 523.25, d: 1.2 }, { f: 659.25, d: 1.2 }, { f: 880.00, d: 1.4 },
+            { f: 987.77, d: 1.6 }, { f: 880.00, d: 1.2 }, { f: 659.25, d: 1.2 }, { f: 523.25, d: 1.6 }
+          ]
+        }
+      };
+
+      function triggerMusicBoxNote(freq, durationSec) {
+        if (!audioCtx || !isMusicPlaying) return;
+        const now = audioCtx.currentTime;
+
+        // Primary crystalline bell sine
+        const osc1 = audioCtx.createOscillator();
+        const gain1 = audioCtx.createGain();
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, now);
+
+        gain1.gain.setValueAtTime(0.0001, now);
+        gain1.gain.linearRampToValueAtTime(0.042, now + 0.025);
+        gain1.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(1.3, durationSec * 1.6));
+
+        osc1.connect(gain1);
+        gain1.connect(audioCtx.destination);
+        osc1.start(now);
+        osc1.stop(now + Math.max(1.4, durationSec * 1.65));
+
+        // Subtle octave overtone shimmer
+        const osc2 = audioCtx.createOscillator();
+        const gain2 = audioCtx.createGain();
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        gain2.gain.setValueAtTime(0.0001, now);
+        gain2.gain.linearRampToValueAtTime(0.009, now + 0.015);
+        gain2.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
+
+        osc2.connect(gain2);
+        gain2.connect(audioCtx.destination);
+        osc2.start(now);
+        osc2.stop(now + 0.7);
+      }
+
+      function scheduleNextMelodyNote() {
+        if (!isMusicPlaying) return;
+        const track = MELODIES[cardState.music] || MELODIES.birthdayMusicBox;
+        const step = track.seq[noteStepIndex % track.seq.length];
+        const stepMs = track.tempoMs * step.d;
+
+        triggerMusicBoxNote(step.f, stepMs / 1000);
+        noteStepIndex++;
+
+        melodyTimer = setTimeout(scheduleNextMelodyNote, stepMs);
+      }
+
+      function startBackgroundMusic() {
+        try {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!audioCtx) audioCtx = new AudioContext();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          if (isMusicPlaying) return;
+          isMusicPlaying = true;
+          musicBars.classList.remove('paused');
+          soundStatusText.textContent = 'BGM 재생 중';
+          scheduleNextMelodyNote();
+        } catch (e) {
+          // Ignore autoplay restrictions until user interacts
+        }
+      }
+
+      function stopBackgroundMusic() {
+        isMusicPlaying = false;
+        clearTimeout(melodyTimer);
+        musicBars.classList.add('paused');
+        soundStatusText.textContent = 'BGM 꺼짐';
+      }
+
+      soundCornerBtn.addEventListener('click', () => {
+        if (isMusicPlaying) {
+          stopBackgroundMusic();
+          showToast('배경 오르골 선율이 일시정지되었습니다.');
+        } else {
+          startBackgroundMusic();
+          showToast('잔잔한 오르골 배경음악이 시작됩니다.');
+        }
+      });
+
+      // 5. Pointer Trail & 3D Tilt
+      let lastTrailTime = 0;
+
+      function handlePointerMove(clientX, clientY, isTouchDrag = false) {
+        const now = performance.now();
+        if (now - lastTrailTime > (isTouchDrag ? 24 : 38)) {
+          spawnLightBurst(clientX, clientY, isTouchDrag ? 4 : 2, 1.1);
+          lastTrailTime = now;
+        }
+
+        const rect = frostedGlassCard.getBoundingClientRect();
+        const relX = (clientX - rect.left) / rect.width;
+        const relY = (clientY - rect.top) / rect.height;
+
+        glassSheen.style.setProperty('--sheen-x', `${Math.max(0, Math.min(100, relX * 100))}%`);
+        glassSheen.style.setProperty('--sheen-y', `${Math.max(0, Math.min(100, relY * 100))}%`);
+
+        if (!isCardOpened) {
+          const normX = (clientX / width - 0.5) * 2;
+          const normY = (clientY / height - 0.5) * 2;
+          glassCardWrapper.style.transform = `rotateX(${(-normY * 6).toFixed(2)}deg) rotateY(${(normX * 6).toFixed(2)}deg)`;
+        } else {
+          glassCardWrapper.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        }
+      }
+
+      window.addEventListener('mousemove', (e) => handlePointerMove(e.clientX, e.clientY, false));
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches[0]) {
+          handlePointerMove(e.touches[0].clientX, e.touches[0].clientY, true);
+        }
+      }, { passive: true });
+
+      window.addEventListener('pointerdown', (e) => {
+        if (customizeModal.classList.contains('open') || shareLinkModal.classList.contains('open')) return;
+        spawnLightBurst(e.clientX, e.clientY, 18, 2.9);
+      });
+
+      // 6. Card Open & Close Transitions
+      function openGlassCard(e) {
+        if (isCardOpened) return;
+        isCardOpened = true;
+
+        const cx = e && e.clientX ? e.clientX : width / 2;
+        const cy = e && e.clientY ? e.clientY : height / 2;
+        spawnLightBurst(cx, cy, 34, 3.8);
+
+        // Auto-start gentle music box melody upon opening card
+        if (!isMusicPlaying) {
+          startBackgroundMusic();
+        }
+
+        glassCardWrapper.classList.add('is-opened');
+        glassCardWrapper.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        cardCoverView.classList.add('hidden-state');
+
+        cardOpenedView.classList.add('active');
+        void cardOpenedView.offsetWidth;
+        cardOpenedView.classList.add('revealed');
+        btnCloseCard.classList.remove('hidden');
+      }
+
+      function closeGlassCard() {
+        if (!isCardOpened) return;
+        isCardOpened = false;
+
+        cardOpenedView.classList.remove('revealed');
+        setTimeout(() => {
+          cardOpenedView.classList.remove('active');
+          cardCoverView.classList.remove('hidden-state');
+          glassCardWrapper.classList.remove('is-opened');
+          btnCloseCard.classList.add('hidden');
+          spawnLightBurst(width / 2, height / 2, 20, 2.5);
+        }, 320);
+      }
+
+      cardCoverView.addEventListener('click', openGlassCard);
+      cardCoverView.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openGlassCard();
+        }
+      });
+      btnCloseCard.addEventListener('click', closeGlassCard);
+
+      // Clean Preview Mode Toggle
+      btnCleanPreview.addEventListener('click', () => {
+        glassToolbar.classList.add('ui-hidden');
+        btnExitClean.classList.add('visible');
+        showToast('편집 도구 모음이 숨겨졌습니다.');
+      });
+
+      btnExitClean.addEventListener('click', () => {
+        glassToolbar.classList.remove('ui-hidden');
+        btnExitClean.classList.remove('visible');
+      });
+
+      // Toast Helper
+      let toastTimeout = null;
+      function showToast(text) {
+        glassToast.textContent = text;
+        glassToast.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          glassToast.classList.remove('show');
+        }, 2600);
+      }
+
+      // 7. Customization Drawer & Link Sharing Logic
+      function syncFormToState() {
+        cardState.title = document.getElementById('fieldTitle').value.trim() || 'Happy Birthday';
+        cardState.date = document.getElementById('fieldDate').value.trim() || '2026. 12. 02';
+        cardState.recipient = document.getElementById('fieldRecipient').value.trim() || 'To. 사랑하는 너에게';
+        cardState.body = document.getElementById('fieldBody').value;
+        cardState.sender = document.getElementById('fieldSender').value.trim() || '너의 빛나는 날들을 응원하는 마음이';
+        cardState.imageUrl = document.getElementById('fieldImageUrl').value.trim();
+        applyStateToDOM();
+      }
+
+      function buildShareableUrl() {
+        const encoded = encodeStateToHash(cardState);
+        const baseUrl = window.location.href.split('#')[0];
+        return `${baseUrl}#${encoded}`;
+      }
+
+      function copyShareLinkAction() {
+        if (customizeModal.classList.contains('open')) {
+          syncFormToState();
+        }
+        const shareUrl = buildShareableUrl();
+        try {
+          window.history.replaceState(null, '', `#${encodeStateToHash(cardState)}`);
+        } catch (e) {}
+
+        // Use fallback textarea + execCommand('copy') for reliable iFrame clipboard copy
+        const tempInput = document.createElement('textarea');
+        tempInput.value = shareUrl;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (err) {
+          copied = false;
+        }
+        document.body.removeChild(tempInput);
+
+        if (copied) {
+          showToast('편지 문구와 음악이 담긴 전용 링크가 복사되었습니다!');
+        } else {
+          shareUrlInput.value = shareUrl;
+          shareLinkModal.classList.add('open');
+          shareUrlInput.select();
+        }
+      }
+
+      btnCopyShareLink.addEventListener('click', copyShareLinkAction);
+      btnModalCopyLink.addEventListener('click', copyShareLinkAction);
+
+      btnCloseShareModal.addEventListener('click', () => {
+        shareLinkModal.classList.remove('open');
+      });
+
+      btnManualCopy.addEventListener('click', () => {
+        shareUrlInput.select();
+        document.execCommand('copy');
+        shareLinkModal.classList.remove('open');
+        showToast('전용 링크가 클립보드에 복사되었습니다!');
+      });
+
+      btnCustomize.addEventListener('click', () => {
+        customizeModal.classList.add('open');
+      });
+
+      btnCloseModal.addEventListener('click', () => {
+        customizeModal.classList.remove('open');
+      });
+
+      customizeModal.addEventListener('click', (e) => {
+        if (e.target === customizeModal) customizeModal.classList.remove('open');
+      });
+
+      paletteButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          paletteButtons.forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          cardState.palette = btn.dataset.palette;
+          initAmbientParticles();
+          spawnLightBurst(width / 2, height / 2, 24, 3.0);
+        });
+      });
+
+      musicButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          musicButtons.forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          cardState.music = btn.dataset.music;
+          noteStepIndex = 0;
+          if (isMusicPlaying) {
+            clearTimeout(melodyTimer);
+            scheduleNextMelodyNote();
+          } else {
+            startBackgroundMusic();
+          }
+        });
+      });
+
+      cardCustomizeForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        syncFormToState();
+        try {
+          window.history.replaceState(null, '', `#${encodeStateToHash(cardState)}`);
+        } catch (err) {}
+
+        customizeModal.classList.remove('open');
+        if (!isCardOpened) {
+          openGlassCard();
+        } else {
+          spawnLightBurst(width / 2, height / 2, 28, 3.2);
+        }
+        showToast('편지 내용과 배경 설정이 적용되었습니다.');
+      });
+
+      // 8. Initialize on Window Load & Check Receiver Hash Mode
+      window.addEventListener('load', () => {
+        const rawHash = window.location.hash ? window.location.hash.slice(1) : '';
+        if (rawHash.length > 8) {
+          const decoded = decodeHashToState(rawHash);
+          if (decoded) {
+            Object.assign(cardState, decoded);
+            // Receiver mode: hide editing toolbar so recipient only sees the pure card
+            glassToolbar.classList.add('hidden');
+          }
+        }
+
+        applyStateToDOM();
+        requestAnimationFrame(renderAurora);
+        requestAnimationFrame(renderParticles);
+      });
+    })();
+  </script>
+</body>
+</html>
