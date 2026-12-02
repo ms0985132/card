@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Merry Christmas ✨ Winter Special Card</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts & Pretendard -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" as="style" crossorigin="" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+    <style>
+        :root {
+            --emerald-deep: #0F2922;
+            --midnight-navy: #09171E;
+            --gold-warm: #D4AF37;
+            --gold-light: #F3E5AB;
+            --cream-paper: #FDFBF7;
+            --crimson-rich: #A62639;
+            --crimson-dark: #7D1928;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: radial-gradient(circle at 50% 20%, #173B31 0%, var(--emerald-deep) 48%, var(--midnight-navy) 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2C2623;
+            user-select: none;
+        }
+
+        .font-serif-kr {
+            font-family: 'Gowun Batang', 'Playfair Display', serif;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* 눈 내리는 배경 & 금빛 파티클 캔버스 */
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        /* 은은한 겨울 밤 달빛/별빛 글로우 */
+        .ambient-glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .glow-1 {
+            width: 320px;
+            height: 320px;
+            background: rgba(212, 175, 55, 0.14);
+            top: -60px;
+            right: -40px;
+        }
+        .glow-2 {
+            width: 360px;
+            height: 360px;
+            background: rgba(166, 38, 57, 0.16);
+            bottom: -80px;
+            left: -60px;
+        }
+
+        /* 우측 상단 컨트롤 그룹 (언어 스위치 + 오르골 버튼) */
+        .top-right-controls {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .glass-pill-btn {
+            background: rgba(15, 41, 34, 0.78);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: var(--gold-light);
+            padding: 8px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .glass-pill-btn:hover {
+            border-color: var(--gold-warm);
+            transform: translateY(-1px);
+        }
+
+        .eq-bar {
+            width: 2.5px;
+            height: 9px;
+            background: var(--gold-warm);
+            border-radius: 2px;
+            transition: height 0.2s ease;
+        }
+        .playing .eq-bar:nth-child(1) { animation: eqAnim 0.55s infinite alternate; }
+        .playing .eq-bar:nth-child(2) { animation: eqAnim 0.55s 0.18s infinite alternate; }
+        .playing .eq-bar:nth-child(3) { animation: eqAnim 0.55s 0.36s infinite alternate; }
+
+        @keyframes eqAnim {
+            0% { height: 4px; }
+            100% { height: 14px; }
+        }
+
+        /* ==================== STAGE 1: 크리스마스 봉투 커버 ==================== */
+        #stage-envelope {
+            position: relative;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 430px;
+            padding: 20px;
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .envelope-box {
+            position: relative;
+            width: 310px;
+            height: 215px;
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .envelope-box:hover {
+            transform: translateY(-6px) scale(1.02);
+        }
+
+        .env-back {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, #8E1E2E, #63121E);
+            border-radius: 14px;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(212, 175, 55, 0.3);
+        }
+
+        .env-letter-peek {
+            position: absolute;
+            left: 16px;
+            bottom: 12px;
+            width: 278px;
+            height: 185px;
+            background: var(--cream-paper);
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            transition: transform 0.95s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .env-front {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            overflow: hidden;
+            border-radius: 14px;
+        }
+        .env-front::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 155px solid #A62639;
+            border-right: 155px solid #9A2133;
+            border-top: 108px solid transparent;
+            border-bottom: 107px solid #8D1C2D;
+        }
+        .env-front::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 14px;
+            border: 1.5px solid rgba(212, 175, 55, 0.45);
+        }
+
+        .env-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 155px solid transparent;
+            border-right: 155px solid transparent;
+            border-top: 124px solid #B52B40;
+            transform-origin: top;
+            transition: transform 0.75s ease, z-index 0.3s ease;
+            z-index: 4;
+            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+        }
+
+        .gold-seal {
+            position: absolute;
+            top: 92px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 30%, #F7E29C, #D4AF37 55%, #9E7B1C 100%);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), inset 0 2px 5px rgba(255, 255, 255, 0.7);
+            border: 2px solid rgba(255, 248, 220, 0.6);
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            animation: sealGlow 2.4s infinite ease-in-out;
+        }
+
+        @keyframes sealGlow {
+            0%, 100% { transform: translateX(-50%) scale(1); box-shadow: 0 6px 16px rgba(0,0,0,0.45), 0 0 12px rgba(212,175,55,0.4); }
+            50% { transform: translateX(-50%) scale(1.07); box-shadow: 0 8px 20px rgba(0,0,0,0.5), 0 0 22px rgba(212,175,55,0.75); }
+        }
+
+        .envelope-box.opened .env-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        .envelope-box.opened .gold-seal {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.4);
+            pointer-events: none;
+        }
+        .envelope-box.opened .env-letter-peek {
+            transform: translateY(-96px);
+        }
+
+        /* ==================== 메인 카드 컨테이너 (STAGE 2 & 3) ==================== */
+        #stage-card {
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            opacity: 0;
+            transition: opacity 0.75s ease;
+        }
+
+        .christmas-card {
+            width: 100%;
+            max-width: 430px;
+            height: 88vh;
+            max-height: 680px;
+            background: var(--cream-paper);
+            background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 0);
+            background-size: 18px 18px;
+            border-radius: 26px;
+            border: 1.5px solid rgba(212, 175, 55, 0.65);
+            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.6), 0 0 0 4px rgba(15, 41, 34, 0.45);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 22px 20px;
+        }
+
+        .card-gold-frame {
+            position: absolute;
+            inset: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.42);
+            border-radius: 18px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .card-step {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            overflow-y: auto;
+            z-index: 2;
+            padding: 4px 4px;
+            animation: cardReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .card-step.active {
+            display: flex;
+        }
+
+        @keyframes cardReveal {
+            from { opacity: 0; transform: translateY(14px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .card-step::-webkit-scrollbar {
+            width: 3px;
+        }
+        .card-step::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.4);
+            border-radius: 4px;
+        }
+
+        /* ==================== STAGE 2: 크리스마스 트리 & 오너먼트 ==================== */
+        .tree-star {
+            transform-origin: 110px 24px;
+            animation: starTwinkle 2s infinite alternate ease-in-out;
+        }
+        @keyframes starTwinkle {
+            0% { transform: scale(0.95); filter: drop-shadow(0 0 4px rgba(212, 175, 55, 0.6)); }
+            100% { transform: scale(1.1); filter: drop-shadow(0 0 12px rgba(255, 223, 100, 0.95)); }
+        }
+
+        .fairy-light {
+            animation: lightBlink 1.6s infinite alternate;
+        }
+        .fairy-light:nth-child(odd) { animation-delay: 0.4s; }
+        .fairy-light:nth-child(3n) { animation-delay: 0.8s; }
+
+        @keyframes lightBlink {
+            0% { opacity: 0.35; }
+            100% { opacity: 1; }
+        }
+
+        .ornament-btn {
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .ornament-btn:hover {
+            transform: scale(1.18);
+        }
+        .ornament-btn:active {
+            transform: scale(0.92);
+        }
+
+        .wish-toast {
+            background: linear-gradient(135deg, #0F2922, #183E34);
+            color: var(--gold-light);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            box-shadow: 0 6px 16px rgba(15, 41, 34, 0.22);
+            transition: all 0.3s ease;
+        }
+
+        /* ==================== STAGE 3: 선물 상자 언박싱 & 쿠폰 ==================== */
+        .gift-box-wrapper {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .gift-box-wrapper:hover {
+            transform: scale(1.04);
+        }
+
+        .gift-shake {
+            animation: boxShake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+
+        @keyframes boxShake {
+            10%, 90% { transform: translate3d(-2px, 0, 0) rotate(-2deg); }
+            20%, 80% { transform: translate3d(3px, 0, 0) rotate(3deg); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0) rotate(-4deg); }
+            40%, 60% { transform: translate3d(4px, 0, 0) rotate(4deg); }
+        }
+
+        .coupon-reveal {
+            animation: popCoupon 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes popCoupon {
+            0% { opacity: 0; transform: scale(0.75) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .stamp-badge {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-14deg) scale(2.2);
+            opacity: 0;
+            border: 3px solid var(--crimson-rich);
+            color: var(--crimson-rich);
+            background: rgba(253, 251, 247, 0.94);
+            padding: 6px 16px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 17px;
+            letter-spacing: 0.06em;
+            box-shadow: 0 4px 15px rgba(166, 38, 57, 0.25);
+            pointer-events: none;
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            white-space: nowrap;
+        }
+        .stamp-badge.stamped {
+            opacity: 1;
+            transform: translate(-50%, -50%) rotate(-14deg) scale(1);
+        }
+
+        /* ==================== 셀러용 문구 수정 버튼 & 모달 (한국어 UI 유지) ==================== */
+        .edit-float-btn {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 60;
+            background: rgba(15, 41, 34, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            color: var(--gold-light);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .edit-float-btn:hover {
+            background: rgba(166, 38, 57, 0.9);
+            border-color: var(--gold-warm);
+            transform: translateY(-1px);
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+            background: rgba(6, 16, 14, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .modal-backdrop.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        .editor-panel {
+            width: 100%;
+            max-width: 450px;
+            max-height: 88vh;
+            background: var(--cream-paper);
+            border: 1.5px solid var(--gold-warm);
+            border-radius: 22px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            user-select: text;
+        }
+
+        .editor-input {
+            width: 100%;
+            background: #FFFFFF;
+            border: 1px solid rgba(15, 41, 34, 0.2);
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-size: 13px;
+            color: #2C2623;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .editor-input:focus {
+            border-color: var(--crimson-rich);
+            box-shadow: 0 0 0 3px rgba(166, 38, 57, 0.12);
+        }
+
+        .lang-chip {
+            flex: 1;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            border: 1.5px solid rgba(15, 41, 34, 0.15);
+            background: #FFFFFF;
+            color: #5C534E;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+        .lang-chip.active {
+            background: #0F2922;
+            color: #F3E5AB;
+            border-color: #D4AF37;
+            box-shadow: 0 4px 12px rgba(15, 41, 34, 0.2);
+        }
+
+        #share-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            z-index: 100;
+            background: #0F2922;
+            color: #F3E5AB;
+            border: 1px solid #D4AF37;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 500;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        #share-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- 좌측 상단: 셀러/작성자용 문구 수정 버튼 (수신자 링크로 열면 자동 숨김) -->
+    <button id="open-editor-btn" class="edit-float-btn" aria-label="카드 문구 수정하기">
+        <span>✏️ 문구 수정</span>
+    </button>
+
+    <!-- 우측 상단: 수신자 언어 전환 토글 + 오르골 음악 토글 -->
+    <div class="top-right-controls">
+        <button id="lang-quick-toggle" class="glass-pill-btn" aria-label="언어 전환">
+            <span id="lang-quick-label">KO / EN</span>
+        </button>
+        <button id="music-toggle" class="glass-pill-btn" aria-label="오르골 음악 켜기 또는 끄기">
+            <div class="flex items-end gap-[2px] h-3.5">
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+            </div>
+            <span id="music-text">오르골 OFF</span>
+        </button>
+    </div>
+
+    <!-- ==================== STAGE 1: 크리스마스 봉투 커버 ==================== -->
+    <main id="stage-envelope">
+        <div class="text-center mb-7">
+            <p class="text-[11px] uppercase tracking-[0.28em] text-[#D4AF37] font-semibold mb-2">
+                2026 Winter Special Edition
+            </p>
+            <h1 id="env-cover-title" class="font-serif-kr text-2xl sm:text-[26px] font-bold text-[#FDFBF7] leading-snug">
+                따뜻한 겨울 밤,<br>당신에게 도착한 크리스마스 카드
+            </h1>
+        </div>
+
+        <div id="envelope-trigger" class="envelope-box" role="button" tabindex="0" aria-label="크리스마스 봉투 열기">
+            <div class="env-back"></div>
+            <div class="env-letter-peek">
+                <span class="font-script text-3xl text-[#A62639]">Merry Christmas</span>
+                <span id="display-env-to" class="font-serif-kr text-xs font-bold text-[#0F2922] mt-1">To. 소중한 당신에게</span>
+            </div>
+            <div class="env-front"></div>
+            <div class="env-flap"></div>
+            <div class="gold-seal">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5C4308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="2" x2="12" y2="22"></line>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+                    <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line>
+                    <circle cx="12" cy="12" r="2.5" fill="#5C4308"></circle>
+                </svg>
+            </div>
+        </div>
+
+        <button id="open-btn-hint" class="mt-8 px-6 py-2.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/50 text-[#F3E5AB] text-xs font-medium tracking-wider animate-pulse">
+            ✨ 금장 씰을 눌러 카드 열어보기 ✨
+        </button>
+    </main>
+
+    <!-- ==================== STAGE 2 & 3: 메인 디지털 카드 ==================== -->
+    <section id="stage-card">
+        <div class="christmas-card">
+            <div class="card-gold-frame"></div>
+
+            <!-- 상단 헤더 & 페이지 인디케이터 -->
+            <div class="flex flex-col items-center z-10 pt-1 pb-2">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="dot-1" class="w-6 h-1.5 rounded-full bg-[#A62639] transition-all duration-300"></span>
+                    <span id="dot-2" class="w-1.5 h-1.5 rounded-full bg-[#D4AF37]/40 transition-all duration-300"></span>
+                </div>
+                <span class="font-playfair italic text-xs tracking-widest text-[#9E7B1C]">Season's Greetings 2026</span>
+            </div>
+
+            <!-- ==================== [STEP 1] 트리 오너먼트 & 크리스마스 편지 ==================== -->
+            <div id="step-1" class="card-step active justify-between">
+                <div class="text-center">
+                    <h2 id="display-heading" class="font-script text-4xl sm:text-[42px] text-[#A62639] leading-none">Merry Christmas!</h2>
+                    <p id="tree-sub-hint" class="text-[11.5px] text-[#6E6259] mt-1">
+                        트리의 반짝이는 장식을 터치해 숨겨진 덕담을 확인해보세요
+                    </p>
+                </div>
+
+                <!-- 인터랙티브 크리스마스 트리 SVG -->
+                <div class="relative my-1 flex flex-col items-center">
+                    <svg width="215" height="205" viewBox="0 0 220 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="98" y="168" width="24" height="26" rx="3" fill="#5C3A21"></rect>
+                        <ellipse cx="110" cy="195" rx="45" ry="6" fill="#0F2922" opacity="0.15"></ellipse>
+
+                        <path d="M110 34 L52 104 H168 L110 34 Z" fill="#184A3C"></path>
+                        <path d="M110 66 L38 140 H182 L110 66 Z" fill="#133D31"></path>
+                        <path d="M110 98 L26 172 H194 L110 98 Z" fill="#0F2922"></path>
+
+                        <path d="M74 82 Q110 98 146 82" stroke="#D4AF37" stroke-width="1.6" stroke-dasharray="3 3" fill="none"></path>
+                        <path d="M56 122 Q110 142 164 122" stroke="#D4AF37" stroke-width="1.6" stroke-dasharray="3 3" fill="none"></path>
+                        <path d="M40 156 Q110 176 180 156" stroke="#D4AF37" stroke-width="1.6" stroke-dasharray="3 3" fill="none"></path>
+
+                        <circle class="fairy-light" cx="85" cy="74" r="2.5" fill="#FFF3B0"></circle>
+                        <circle class="fairy-light" cx="132" cy="78" r="2.5" fill="#FFD166"></circle>
+                        <circle class="fairy-light" cx="68" cy="116" r="2.5" fill="#FFF3B0"></circle>
+                        <circle class="fairy-light" cx="112" cy="112" r="2.5" fill="#FF9F1C"></circle>
+                        <circle class="fairy-light" cx="152" cy="118" r="2.5" fill="#FFF3B0"></circle>
+                        <circle class="fairy-light" cx="55" cy="154" r="2.5" fill="#FFD166"></circle>
+                        <circle class="fairy-light" cx="105" cy="150" r="2.5" fill="#FFF3B0"></circle>
+                        <circle class="fairy-light" cx="162" cy="154" r="2.5" fill="#FF9F1C"></circle>
+
+                        <g class="ornament-btn tree-star" data-wish-idx="0">
+                            <polygon points="110,10 115,21 127,22 118,30 121,41 110,35 99,41 102,30 93,22 105,21" fill="#D4AF37" stroke="#FFF8DC" stroke-width="1"></polygon>
+                        </g>
+
+                        <g class="ornament-btn" data-wish-idx="1">
+                            <circle cx="82" cy="102" r="9.5" fill="#A62639" stroke="#F3E5AB" stroke-width="1.2"></circle>
+                            <circle cx="79" cy="99" r="2.5" fill="#FFFFFF" opacity="0.45"></circle>
+                        </g>
+
+                        <g class="ornament-btn" data-wish-idx="2">
+                            <circle cx="136" cy="106" r="9.5" fill="#D4AF37" stroke="#FFFDF5" stroke-width="1.2"></circle>
+                            <circle cx="133" cy="103" r="2.5" fill="#FFFFFF" opacity="0.5"></circle>
+                        </g>
+
+                        <g class="ornament-btn" data-wish-idx="3">
+                            <circle cx="72" cy="144" r="10" fill="#FDFBF7" stroke="#D4AF37" stroke-width="1.5"></circle>
+                            <circle cx="69" cy="141" r="2.5" fill="#D4AF37" opacity="0.4"></circle>
+                        </g>
+
+                        <g class="ornament-btn" data-wish-idx="4">
+                            <rect x="132" y="136" width="18" height="16" rx="3" fill="#A62639" stroke="#F3E5AB" stroke-width="1.2"></rect>
+                            <line x1="141" y1="136" x2="141" y2="152" stroke="#D4AF37" stroke-width="2.5"></line>
+                            <line x1="132" y1="144" x2="150" y2="144" stroke="#D4AF37" stroke-width="2.5"></line>
+                        </g>
+                    </svg>
+
+                    <div id="wish-display" class="wish-toast px-3.5 py-2 rounded-xl text-center w-full max-w-[330px]">
+                        <p id="wish-display-text" class="font-serif-kr text-xs leading-relaxed">
+                            ✨ 트리의 별과 방울들을 하나씩 눌러보세요!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 크리스마스 편지 본문 -->
+                <div class="w-full bg-white/80 border border-[#D4AF37]/35 rounded-2xl p-4 mt-2 shadow-sm text-left">
+                    <div class="flex items-center justify-between border-b border-[#D4AF37]/25 pb-1.5 mb-2">
+                        <span id="display-recipient" class="font-serif-kr font-bold text-sm text-[#0F2922]">To. 소중한 당신에게</span>
+                        <span id="display-date" class="text-[11px] text-[#9E7B1C] font-medium">2026. 12. 25</span>
+                    </div>
+
+                    <div id="display-body" class="font-serif-kr text-[13px] sm:text-[13.5px] leading-[1.85] text-[#3B332E] whitespace-pre-line">올 한 해도 정말 수고 많았어요.
+따뜻하고 행복한 연말 보내길 바랄게요! 항상 건강하고 웃음 가득한 날들만 펼쳐지길 응원합니다.</div>
+
+                    <div class="text-right mt-2">
+                        <span id="display-sender" class="font-serif-kr text-xs font-bold text-[#A62639]">From. 당신의 산타가</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== [STEP 2] 크리스마스 선물 상자 & 스페셜 쿠폰 ==================== -->
+            <div id="step-2" class="card-step justify-center text-center px-2">
+                <span class="text-[11px] uppercase tracking-[0.25em] text-[#9E7B1C] font-semibold mb-1">
+                    Special Christmas Gift
+                </span>
+                <h3 id="gift-stage-title" class="font-serif-kr text-xl sm:text-2xl font-bold text-[#0F2922] mb-2">
+                    당신을 위한 작은 선물 상자
+                </h3>
+                <p id="gift-guide-text" class="font-serif-kr text-xs text-[#6E6259] mb-5">
+                    아래 크리스마스 선물 상자를 터치해서 열어보세요!
+                </p>
+
+                <!-- 언박싱 전: 선물 상자 SVG -->
+                <div id="gift-box-container" class="gift-box-wrapper my-3 flex flex-col items-center" role="button" tabindex="0">
+                    <svg width="175" height="175" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="90" cy="158" rx="64" ry="10" fill="#0F2922" opacity="0.14"></ellipse>
+                        <rect x="34" y="74" width="112" height="80" rx="8" fill="#A62639"></rect>
+                        <rect x="80" y="74" width="20" height="80" fill="#D4AF37"></rect>
+                        <rect x="26" y="54" width="128" height="24" rx="6" fill="#B82D42" stroke="#8C1B2C" stroke-width="1"></rect>
+                        <rect x="80" y="54" width="20" height="24" fill="#E5C158"></rect>
+                        <path d="M90 54 C70 24 42 36 58 54 C68 62 84 56 90 54 Z" fill="#D4AF37" stroke="#F3E5AB" stroke-width="1.2"></path>
+                        <path d="M90 54 C110 24 138 36 122 54 C112 62 96 56 90 54 Z" fill="#D4AF37" stroke="#F3E5AB" stroke-width="1.2"></path>
+                        <circle cx="90" cy="52" r="7" fill="#F3E5AB"></circle>
+                    </svg>
+                    <span id="gift-unbox-badge" class="mt-2 px-4 py-1.5 rounded-full bg-[#A62639]/10 text-[#A62639] text-xs font-semibold animate-bounce">
+                        🎁 터치해서 리본 풀기
+                    </span>
+                </div>
+
+                <!-- 언박싱 후 공개되는 크리스마스 쿠폰 -->
+                <div id="coupon-container" class="hidden w-full coupon-reveal">
+                    <div class="relative bg-gradient-to-br from-[#0F2922] via-[#15382F] to-[#0A1D18] text-[#FDFBF7] border-2 border-[#D4AF37] rounded-2xl p-5 shadow-xl overflow-hidden">
+                        <div class="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#FDFBF7] border-r border-[#D4AF37]"></div>
+                        <div class="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#FDFBF7] border-l border-[#D4AF37]"></div>
+
+                        <div class="text-[10px] tracking-[0.28em] text-[#D4AF37] font-semibold uppercase mb-1">
+                            2026 CHRISTMAS VOUCHER
+                        </div>
+                        <div class="w-12 h-[1px] bg-[#D4AF37]/50 mx-auto my-2"></div>
+
+                        <h4 id="display-coupon-title" class="font-serif-kr text-lg sm:text-xl font-bold text-[#F3E5AB] mb-2 whitespace-pre-line">맛있는 식사 &amp; 소원 1회권</h4>
+
+                        <p id="display-coupon-desc" class="font-serif-kr text-xs text-[#D5DFDC] leading-relaxed mb-3 whitespace-pre-line">원하는 메뉴로 근사한 저녁 식사 + 소원 한 가지 들어주기</p>
+                        <div id="display-coupon-expiry" class="inline-block px-3 py-1 rounded-full bg-white/10 text-[11px] text-[#F3E5AB]">유효기간: 2027. 12. 25 까지</div>
+
+                        <div id="coupon-stamp" class="stamp-badge">
+                            찜 완료! 🎄
+                        </div>
+                    </div>
+
+                    <div class="mt-5 flex flex-col items-center gap-2.5">
+                        <button id="stamp-btn" class="w-full max-w-[275px] py-2.5 px-4 rounded-xl bg-[#A62639] hover:bg-[#8E1E2E] text-white text-xs sm:text-sm font-semibold shadow-md transition active:scale-95">
+                            📌 쿠폰 찜하기 (화면 캡처용 도장 찍기)
+                        </button>
+                        <p id="stamp-helper-text" class="text-[11px] text-[#7A6E65]">
+                            도장을 찍은 뒤 화면을 캡처해서 보내주세요!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 하단 네비게이션 버튼 -->
+            <div class="flex items-center justify-between gap-3 pt-3 border-t border-[#D4AF37]/25 z-10">
+                <button id="btn-prev" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-[#6E6259] hover:bg-[#0F2922]/5 transition opacity-0 pointer-events-none">
+                    ← 트리와 편지
+                </button>
+                <button id="btn-next" class="ml-auto px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-[#FDFBF7] bg-gradient-to-r from-[#0F2922] to-[#1A4338] border border-[#D4AF37]/50 shadow-md hover:opacity-95 transition active:scale-95">
+                    선물 확인하기 →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 셀러용 문구 수정 모달 (한국어 UI 고정) ==================== -->
+    <div id="editor-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editor-modal-title">
+        <div class="editor-panel">
+            <!-- 모달 헤더 -->
+            <div class="flex items-center justify-between px-5 py-4 bg-[#0F2922] text-[#FDFBF7] border-b border-[#D4AF37]/40">
+                <div>
+                    <h3 id="editor-modal-title" class="font-serif-kr font-bold text-base text-[#F3E5AB]">
+                        ✏️ 크리스마스 카드 주문 제작 / 문구 수정
+                    </h3>
+                    <p class="text-[11px] text-[#B8C7C3] mt-0.5">
+                        수신자 언어를 선택하고 문구를 입력한 뒤 링크나 QR코드를 추출하세요
+                    </p>
+                </div>
+                <button id="close-editor-btn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm text-[#F3E5AB] transition" aria-label="닫기">
+                    ✕
+                </button>
+            </div>
+
+            <!-- 입력 폼 본문 -->
+            <div class="p-5 overflow-y-auto space-y-3.5 text-left">
+                <!-- 수신자 카드 언어 전환 토글 -->
+                <div class="bg-[#F6F1E7] p-3 rounded-xl border border-[#D4AF37]/40">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-[#0F2922]">🌐 수신자 화면 언어 설정</span>
+                        <span class="text-[11px] text-[#7A6E65]">버튼·안내·도장이 선택 언어로 전환됩니다</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="button" id="lang-opt-ko" class="lang-chip active">🇰🇷 한국어 카드</button>
+                        <button type="button" id="lang-opt-en" class="lang-chip">🇺🇸 English Card</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="input-recipient" class="block text-xs font-bold text-[#0F2922] mb-1">받는 사람</label>
+                        <input id="input-recipient" type="text" class="editor-input" placeholder="To. 소중한 너에게">
+                    </div>
+                    <div>
+                        <label for="input-sender" class="block text-xs font-bold text-[#0F2922] mb-1">보내는 사람</label>
+                        <input id="input-sender" type="text" class="editor-input" placeholder="From. 너의 산타가">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="input-heading" class="block text-xs font-bold text-[#0F2922] mb-1">카드 상단 타이틀</label>
+                        <input id="input-heading" type="text" class="editor-input" placeholder="Merry Christmas!">
+                    </div>
+                    <div>
+                        <label for="input-date" class="block text-xs font-bold text-[#0F2922] mb-1">날짜 표기</label>
+                        <input id="input-date" type="text" class="editor-input" placeholder="2026. 12. 25">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="input-body" class="block text-xs font-bold text-[#0F2922] mb-1">편지 본문 내용</label>
+                    <textarea id="input-body" rows="4" class="editor-input resize-none leading-relaxed" placeholder="따뜻한 크리스마스 편지를 적어주세요..."></textarea>
+                </div>
+
+                <div class="pt-2 border-t border-[#D4AF37]/30">
+                    <span class="inline-block text-[11px] font-bold text-[#A62639] mb-2">🎁 선물 상자 스페셜 쿠폰 설정</span>
+                    <div class="space-y-3">
+                        <div>
+                            <label for="input-coupon-title" class="block text-xs font-bold text-[#0F2922] mb-1">쿠폰 제목</label>
+                            <input id="input-coupon-title" type="text" class="editor-input" placeholder="예: 맛있는 디너 & 소원 1회권">
+                        </div>
+                        <div>
+                            <label for="input-coupon-desc" class="block text-xs font-bold text-[#0F2922] mb-1">쿠폰 혜택 설명</label>
+                            <textarea id="input-coupon-desc" rows="2" class="editor-input resize-none" placeholder="쿠폰 상세 내용을 입력하세요"></textarea>
+                        </div>
+                        <div>
+                            <label for="input-coupon-expiry" class="block text-xs font-bold text-[#0F2922] mb-1">유효기간 / 하단 안내</label>
+                            <input id="input-coupon-expiry" type="text" class="editor-input" placeholder="유효기간: 2027. 12. 25 까지">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 모달 하단 액션 버튼 -->
+            <div class="p-4 bg-[#F6F1E7] border-t border-[#D4AF37]/30 flex flex-col gap-2">
+                <div class="flex gap-2">
+                    <button id="apply-text-btn" class="flex-1 py-2.5 px-3 rounded-xl bg-[#0F2922] hover:bg-[#173D33] text-[#F3E5AB] text-xs font-semibold shadow transition active:scale-95">
+                        미리보기 적용
+                    </button>
+                    <button id="copy-link-btn" class="flex-1 py-2.5 px-3 rounded-xl bg-[#184A3C] hover:bg-[#133D31] text-white text-xs font-semibold shadow transition active:scale-95">
+                        🔗 전용 링크 복사
+                    </button>
+                </div>
+                <button id="open-qr-btn" class="w-full py-2.5 px-4 rounded-xl bg-[#A62639] hover:bg-[#8E1E2E] text-white text-xs sm:text-sm font-bold shadow-md transition active:scale-95">
+                    📱 인쇄용 QR코드 이미지 생성 / 저장
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== QR코드 생성 및 다운로드 모달 ==================== -->
+    <div id="qr-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="editor-panel max-w-[380px] text-center">
+            <div class="flex items-center justify-between px-5 py-3.5 bg-[#0F2922] text-[#FDFBF7] border-b border-[#D4AF37]/40">
+                <h3 class="font-serif-kr font-bold text-sm text-[#F3E5AB]">📱 인쇄용 크리스마스 QR 카드</h3>
+                <button id="close-qr-btn" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs text-[#F3E5AB]">✕</button>
+            </div>
+            <div class="p-5 flex flex-col items-center">
+                <p class="text-xs text-[#5C534E] mb-3 leading-relaxed">
+                    아래 QR코드에는 입력하신 문구와 언어 설정(<strong id="qr-lang-badge" class="text-[#0F2922]">한국어</strong>)이 모두 담겨 있습니다.
+                </p>
+                <div class="p-3 bg-white rounded-2xl border border-[#D4AF37]/60 shadow-inner">
+                    <canvas id="qr-preview-canvas" width="240" height="300" class="rounded-xl mx-auto"></canvas>
+                </div>
+                <button id="download-qr-png-btn" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-[#0F2922] hover:bg-[#173D33] text-[#F3E5AB] text-xs sm:text-sm font-bold shadow transition active:scale-95">
+                    ⬇️ 고해상도 PNG 이미지 저장하기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="share-toast" role="status"></div>
+
+    <script>
+        /**
+         * 1. 다국어(KO / EN) UI 사전 및 기본 템플릿 데이터
+         */
+        const I18N = {
+            ko: {
+                musicOn: '오르골 ON',
+                musicOff: '오르골 OFF',
+                envCoverTitle: '따뜻한 겨울 밤,<br>당신에게 도착한 크리스마스 카드',
+                openBtnHint: '✨ 금장 씰을 눌러 카드 열어보기 ✨',
+                treeSubHint: '트리의 반짝이는 장식을 터치해 숨겨진 덕담을 확인해보세요',
+                wishInitial: '✨ 트리의 별과 방울들을 하나씩 눌러보세요!',
+                wishes: [
+                    '⭐ 2026년 한 해, 별처럼 가장 밝게 빛나는 주인공이 되길!',
+                    '❤️ 올겨울, 마음속까지 포근하고 따뜻한 사랑이 가득하길!',
+                    '🔔 기분 좋은 행운과 반가운 소식이 매일 찾아오길!',
+                    '❄️ 첫눈처럼 설레고 기분 좋은 일들만 가득 펼쳐지길!',
+                    '🎁 바라는 모든 소원이 선물처럼 눈앞에 이루어지길!'
+                ],
+                giftStageTitle: '당신을 위한 작은 선물 상자',
+                giftGuideBefore: '아래 크리스마스 선물 상자를 터치해서 열어보세요!',
+                giftGuideAfter: '짠! 당신을 위한 크리스마스 스페셜 쿠폰이 도착했어요 🎄',
+                giftUnboxBadge: '🎁 터치해서 리본 풀기',
+                stampText: '찜 완료! 🎄',
+                stampBtnBefore: '📌 쿠폰 찜하기 (화면 캡처용 도장 찍기)',
+                stampBtnAfter: '✅ 쿠폰 찜 완료! (캡처해서 사용하세요)',
+                stampHelper: '도장을 찍은 뒤 화면을 캡처해서 보내주세요!',
+                btnPrev: '← 트리와 편지',
+                btnNext: '선물 확인하기 →',
+                defaults: {
+                    recipient: 'To. 소중한 당신에게',
+                    sender: 'From. 당신의 산타가',
+                    heading: 'Merry Christmas!',
+                    date: '2026. 12. 25',
+                    body: '올 한 해도 정말 수고 많았어요.\n따뜻하고 행복한 연말 보내길 바랄게요! 항상 건강하고 웃음 가득한 날들만 펼쳐지길 응원합니다.',
+                    couponTitle: '맛있는 식사 & 소원 1회권',
+                    couponDesc: '원하는 메뉴로 근사한 저녁 식사 + 소원 한 가지 들어주기',
+                    couponExpiry: '유효기간: 2027. 12. 25 까지'
+                }
+            },
+            en: {
+                musicOn: 'Music Box ON',
+                musicOff: 'Music Box OFF',
+                envCoverTitle: 'On a Cozy Winter Night,<br>A Christmas Card Arrived for You',
+                openBtnHint: '✨ Tap the Gold Seal to Open ✨',
+                treeSubHint: 'Tap the glowing ornaments on the tree to reveal hidden wishes',
+                wishInitial: '✨ Tap each star and ornament on the tree!',
+                wishes: [
+                    '⭐ May you shine brighter than the Christmas star all through 2026!',
+                    '❤️ Wishing you a winter wrapped in warmth, love, and cozy moments!',
+                    '🔔 May joyful surprises and sweet blessings find you every single day!',
+                    '❄️ May your new year sparkle with wonder like the very first snowfall!',
+                    '🎁 May every wish in your heart unwrap into reality this holiday!'
+                ],
+                giftStageTitle: 'A Little Gift Box Just for You',
+                giftGuideBefore: 'Tap the Christmas gift box below to untie the ribbon!',
+                giftGuideAfter: 'Ta-da! A special Christmas voucher has arrived for you 🎄',
+                giftUnboxBadge: '🎁 Tap to Unwrap Gift',
+                stampText: 'CLAIMED! 🎄',
+                stampBtnBefore: '📌 Claim Voucher (Stamp & Screenshot)',
+                stampBtnAfter: '✅ Voucher Claimed! (Take a Screenshot)',
+                stampHelper: 'Tap the stamp button and send a screenshot to redeem!',
+                btnPrev: '← Tree & Letter',
+                btnNext: 'Open Your Gift →',
+                defaults: {
+                    recipient: 'To. Someone Truly Special',
+                    sender: 'From. Your Secret Santa',
+                    heading: 'Merry Christmas!',
+                    date: 'Dec 25, 2026',
+                    body: 'Thank you for making this year so bright and memorable.\nWishing you a cozy, joyful holiday season filled with warmth, laughter, and endless blessings.',
+                    couponTitle: 'Candlelight Dinner & 1 Wish Pass',
+                    couponDesc: 'Redeemable for your favorite dinner + one heartfelt wish granted',
+                    couponExpiry: 'Valid through: Dec 25, 2027'
+                }
+            }
+        };
+
+        let cardData = {
+            lang: 'ko',
+            ...I18N.ko.defaults
+        };
+
+        let isPlayingMusic = false;
+        let isGiftOpened = false;
+        let isStamped = false;
+        let activeWishIdx = null;
+
+        /**
+         * 2. 눈송이 & 금빛 폭죽 파티클 캔버스 애니메이션
+         */
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+        const snowflakes = [];
+        const sparkles = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        for (let i = 0; i < 65; i++) {
+            snowflakes.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2.6 + 1,
+                speedY: Math.random() * 0.9 + 0.35,
+                speedX: Math.random() * 0.6 - 0.3,
+                opacity: Math.random() * 0.6 + 0.25
+            });
+        }
+
+        function burstSparkles(x, y, count = 45) {
+            const colors = ['#D4AF37', '#F3E5AB', '#A62639', '#FFFDF5'];
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 5.2 + 1.5;
+                sparkles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 1.2,
+                    r: Math.random() * 3.2 + 1.5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1,
+                    decay: Math.random() * 0.02 + 0.015
+                });
+            }
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, width, height);
+
+            snowflakes.forEach((f) => {
+                f.y += f.speedY;
+                f.x += f.speedX + Math.sin(f.y * 0.012) * 0.25;
+                if (f.y > height) {
+                    f.y = -5;
+                    f.x = Math.random() * width;
+                }
+                if (f.x > width) f.x = 0;
+                if (f.x < 0) f.x = width;
+
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 253, 245, ${f.opacity})`;
+                ctx.fill();
+            });
+
+            for (let i = sparkles.length - 1; i >= 0; i--) {
+                const s = sparkles[i];
+                s.x += s.vx;
+                s.y += s.vy;
+                s.vy += 0.12;
+                s.alpha -= s.decay;
+                if (s.alpha <= 0) {
+                    sparkles.splice(i, 1);
+                    continue;
+                }
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fillStyle = s.color;
+                ctx.globalAlpha = Math.max(0, s.alpha);
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+
+            requestAnimationFrame(animateCanvas);
+        }
+        animateCanvas();
+
+        /**
+         * 3. Web Audio API 오르골 사운드 ("We Wish You a Merry Christmas")
+         */
+        let audioCtx = null;
+        let melodyTimer = null;
+        let noteIndex = 0;
+
+        const musicToggleBtn = document.getElementById('music-toggle');
+        const musicText = document.getElementById('music-text');
+
+        const melodyNotes = [
+            { f: 261.63, d: 360 }, { f: 349.23, d: 360 }, { f: 349.23, d: 180 },
+            { f: 392.00, d: 180 }, { f: 349.23, d: 180 }, { f: 329.63, d: 180 },
+            { f: 293.66, d: 360 }, { f: 293.66, d: 360 }, { f: 293.66, d: 360 },
+            { f: 392.00, d: 360 }, { f: 392.00, d: 180 }, { f: 440.00, d: 180 },
+            { f: 392.00, d: 180 }, { f: 349.23, d: 180 }, { f: 329.63, d: 360 },
+            { f: 261.63, d: 360 }, { f: 261.63, d: 360 }, { f: 440.00, d: 360 },
+            { f: 440.00, d: 180 }, { f: 466.16, d: 180 }, { f: 440.00, d: 180 },
+            { f: 392.00, d: 180 }, { f: 349.23, d: 360 }, { f: 293.66, d: 360 },
+            { f: 261.63, d: 180 }, { f: 261.63, d: 180 }, { f: 293.66, d: 360 },
+            { f: 392.00, d: 360 }, { f: 329.63, d: 360 }, { f: 349.23, d: 720 }
+        ];
+
+        function playMusicBoxNote(freq) {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.14, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + 1.15);
+        }
+
+        function scheduleNextNote() {
+            if (!isPlayingMusic) return;
+            const current = melodyNotes[noteIndex % melodyNotes.length];
+            playMusicBoxNote(current.f);
+            noteIndex++;
+            melodyTimer = setTimeout(scheduleNextNote, current.d);
+        }
+
+        function startMusic() {
+            if (isPlayingMusic) return;
+            isPlayingMusic = true;
+            musicToggleBtn.classList.add('playing');
+            musicText.textContent = I18N[cardData.lang].musicOn;
+            scheduleNextNote();
+        }
+
+        function stopMusic() {
+            isPlayingMusic = false;
+            clearTimeout(melodyTimer);
+            musicToggleBtn.classList.remove('playing');
+            musicText.textContent = I18N[cardData.lang].musicOff;
+        }
+
+        musicToggleBtn.addEventListener('click', () => {
+            if (isPlayingMusic) stopMusic();
+            else startMusic();
+        });
+
+        /**
+         * 4. 화면 렌더링 및 언어(KO/EN) 동기화 로직
+         */
+        function renderAll() {
+            const dict = I18N[cardData.lang] || I18N.ko;
+            document.documentElement.lang = cardData.lang;
+
+            // 우측 상단 토글 라벨
+            document.getElementById('lang-quick-label').textContent = cardData.lang === 'ko' ? '🇰🇷 한국어' : '🇺🇸 EN';
+            musicText.textContent = isPlayingMusic ? dict.musicOn : dict.musicOff;
+
+            // 봉투 커버 UI
+            document.getElementById('env-cover-title').innerHTML = dict.envCoverTitle;
+            document.getElementById('open-btn-hint').textContent = dict.openBtnHint;
+            document.getElementById('display-env-to').textContent = cardData.recipient;
+
+            // STEP 1 UI & 편지 내용
+            document.getElementById('display-heading').textContent = cardData.heading;
+            document.getElementById('tree-sub-hint').textContent = dict.treeSubHint;
+            const wishTextEl = document.getElementById('wish-display-text');
+            if (activeWishIdx !== null && dict.wishes[activeWishIdx]) {
+                wishTextEl.textContent = dict.wishes[activeWishIdx];
+            } else {
+                wishTextEl.textContent = dict.wishInitial;
+            }
+
+            document.getElementById('display-recipient').textContent = cardData.recipient;
+            document.getElementById('display-date').textContent = cardData.date;
+            document.getElementById('display-body').textContent = cardData.body;
+            document.getElementById('display-sender').textContent = cardData.sender;
+
+            // STEP 2 UI & 쿠폰 내용
+            document.getElementById('gift-stage-title').textContent = dict.giftStageTitle;
+            document.getElementById('gift-guide-text').textContent = isGiftOpened ? dict.giftGuideAfter : dict.giftGuideBefore;
+            document.getElementById('gift-unbox-badge').textContent = dict.giftUnboxBadge;
+
+            document.getElementById('display-coupon-title').textContent = cardData.couponTitle;
+            document.getElementById('display-coupon-desc').textContent = cardData.couponDesc;
+            document.getElementById('display-coupon-expiry').textContent = cardData.couponExpiry;
+
+            document.getElementById('coupon-stamp').textContent = dict.stampText;
+            document.getElementById('stamp-btn').textContent = isStamped ? dict.stampBtnAfter : dict.stampBtnBefore;
+            document.getElementById('stamp-helper-text').textContent = dict.stampHelper;
+
+            document.getElementById('btn-prev').textContent = dict.btnPrev;
+            document.getElementById('btn-next').textContent = dict.btnNext;
+        }
+
+        // 우측 상단 빠른 언어 전환 버튼
+        document.getElementById('lang-quick-toggle').addEventListener('click', () => {
+            const prevLang = cardData.lang;
+            const nextLang = prevLang === 'ko' ? 'en' : 'ko';
+
+            // 사용자가 기본 문구를 그대로 쓰고 있었다면 다음 언어의 기본 문구로 함께 교체
+            const prevDefaults = I18N[prevLang].defaults;
+            const nextDefaults = I18N[nextLang].defaults;
+            Object.keys(prevDefaults).forEach((key) => {
+                if (cardData[key] === prevDefaults[key]) {
+                    cardData[key] = nextDefaults[key];
+                }
+            });
+
+            cardData.lang = nextLang;
+            renderAll();
+        });
+
+        /**
+         * 5. 봉투 열기, 트리 오너먼트, 페이지 이동, 선물 언박싱 인터랙션
+         */
+        const stageEnvelope = document.getElementById('stage-envelope');
+        const envelopeTrigger = document.getElementById('envelope-trigger');
+        const openBtnHint = document.getElementById('open-btn-hint');
+        const stageCard = document.getElementById('stage-card');
+
+        let isEnvelopeOpened = false;
+
+        function openChristmasEnvelope() {
+            if (isEnvelopeOpened) return;
+            isEnvelopeOpened = true;
+
+            envelopeTrigger.classList.add('opened');
+            startMusic();
+
+            const rect = envelopeTrigger.getBoundingClientRect();
+            burstSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 60);
+
+            setTimeout(() => {
+                stageEnvelope.style.opacity = '0';
+                stageEnvelope.style.transform = 'scale(0.95)';
+            }, 650);
+
+            setTimeout(() => {
+                stageEnvelope.style.display = 'none';
+                stageCard.style.display = 'flex';
+                requestAnimationFrame(() => {
+                    stageCard.style.opacity = '1';
+                });
+            }, 1150);
+        }
+
+        envelopeTrigger.addEventListener('click', openChristmasEnvelope);
+        openBtnHint.addEventListener('click', openChristmasEnvelope);
+
+        // 트리 오너먼트 터치 시 현재 언어에 맞는 덕담 표시
+        document.querySelectorAll('.ornament-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const idx = Number(btn.getAttribute('data-wish-idx'));
+                activeWishIdx = idx;
+                const dict = I18N[cardData.lang] || I18N.ko;
+                document.getElementById('wish-display-text').textContent = dict.wishes[idx];
+
+                const rect = btn.getBoundingClientRect();
+                burstSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+            });
+        });
+
+        // 카드 Step 1 <-> Step 2 네비게이션
+        const step1 = document.getElementById('step-1');
+        const step2 = document.getElementById('step-2');
+        const dot1 = document.getElementById('dot-1');
+        const dot2 = document.getElementById('dot-2');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+
+        function goToStep(stepNum) {
+            if (stepNum === 1) {
+                step1.classList.add('active');
+                step2.classList.remove('active');
+                dot1.className = 'w-6 h-1.5 rounded-full bg-[#A62639] transition-all duration-300';
+                dot2.className = 'w-1.5 h-1.5 rounded-full bg-[#D4AF37]/40 transition-all duration-300';
+                btnPrev.classList.add('opacity-0', 'pointer-events-none');
+                btnNext.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                step1.classList.remove('active');
+                step2.classList.add('active');
+                dot1.className = 'w-1.5 h-1.5 rounded-full bg-[#D4AF37]/40 transition-all duration-300';
+                dot2.className = 'w-6 h-1.5 rounded-full bg-[#A62639] transition-all duration-300';
+                btnPrev.classList.remove('opacity-0', 'pointer-events-none');
+                btnNext.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        btnNext.addEventListener('click', () => goToStep(2));
+        btnPrev.addEventListener('click', () => goToStep(1));
+
+        // 선물 상자 언박싱 & 쿠폰 도장 찍기
+        const giftBoxContainer = document.getElementById('gift-box-container');
+        const couponContainer = document.getElementById('coupon-container');
+        const couponStamp = document.getElementById('coupon-stamp');
+        const stampBtn = document.getElementById('stamp-btn');
+
+        giftBoxContainer.addEventListener('click', () => {
+            if (isGiftOpened) return;
+            isGiftOpened = true;
+
+            giftBoxContainer.classList.add('gift-shake');
+            const rect = giftBoxContainer.getBoundingClientRect();
+            burstSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 65);
+
+            setTimeout(() => {
+                giftBoxContainer.classList.add('hidden');
+                couponContainer.classList.remove('hidden');
+                renderAll();
+            }, 520);
+        });
+
+        stampBtn.addEventListener('click', () => {
+            isStamped = true;
+            couponStamp.classList.add('stamped');
+            stampBtn.classList.replace('bg-[#A62639]', 'bg-[#0F2922]');
+            renderAll();
+            const rect = couponStamp.getBoundingClientRect();
+            burstSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 55);
+        });
+
+        /**
+         * 6. 셀러용 문구 수정 모달 + URL 해시(#) 인코딩 + QR코드 PNG 생성기
+         */
+        const editorModal = document.getElementById('editor-modal');
+        const openEditorBtn = document.getElementById('open-editor-btn');
+        const closeEditorBtn = document.getElementById('close-editor-btn');
+        const applyTextBtn = document.getElementById('apply-text-btn');
+        const copyLinkBtn = document.getElementById('copy-link-btn');
+        const openQrBtn = document.getElementById('open-qr-btn');
+        const shareToast = document.getElementById('share-toast
