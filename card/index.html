@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Greeting Cards — 디지털 카드 갤러리</title>
+  <meta name="description" content="A bilingual Korean and English digital stationery gallery linking directly to interactive birthday and Christmas greeting cards." />
+  <meta property="og:title" content="Atelier Greeting Cards" />
+  <meta property="og:description" content="A bilingual Korean and English digital stationery gallery linking directly to interactive birthday and Christmas greeting cards." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Editorial Display Serif & Crisp Bilingual Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <style>
+    :root {
+      --background: #fafafa;
+      --surface: #ffffff;
+      --foreground: #18181b;
+      --muted: #52525b;
+      --subtle: #71717a;
+      --border: #e4e4e7;
+      --accent: #be123c;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .font-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .text-balance {
+      text-wrap: balance;
+    }
+
+    .card-tile {
+      transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease;
+    }
+
+    .card-tile:hover {
+      transform: translateY(-4px);
+      border-color: #a1a1aa;
+    }
+
+    .card-tile .card-artwork {
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .card-tile:hover .card-artwork {
+      transform: scale(1.025);
+    }
+
+    .card-tile .card-arrow {
+      transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .card-tile:hover .card-arrow {
+      transform: translateX(4px);
+    }
+
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 1px;
+      background-color: var(--foreground);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .card-tile,
+      .card-tile .card-artwork,
+      .card-tile .card-arrow,
+      .nav-link::after {
+        transition: none;
+      }
+      .card-tile:hover,
+      .card-tile:hover .card-artwork,
+      .card-tile:hover .card-arrow {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body id="top" class="min-h-dvh flex flex-col">
+
+  <!-- Strict 3-Zone Editorial Top Bar -->
+  <header class="sticky top-0 z-30 bg-[#fafafa]/90 backdrop-blur-md border-b border-zinc-200">
+    <div class="max-w-[1200px] mx-auto px-6 sm:px-8 h-16 flex items-center justify-between gap-8">
+      <!-- Zone 1: Single-line Brand Wordmark -->
+      <a href="#top" class="font-display text-2xl font-semibold tracking-tight text-zinc-900 whitespace-nowrap shrink-0">
+        Atelier Cards
+      </a>
+
+      <!-- Zone 2: Dynamic Direct Directory Links -->
+      <nav id="top-nav" aria-label="Card directories" class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600"></nav>
+
+      <!-- Zone 3: Single Primary Action -->
+      <div class="shrink-0">
+        <a
+          href="#collection"
+          id="top-cta"
+          class="inline-flex items-center justify-center min-h-[40px] px-4 py-2 text-sm font-medium text-white bg-zinc-900 rounded-lg hover:bg-zinc-800 transition-colors whitespace-nowrap shrink-0"
+        >
+          Browse Cards
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Editorial Hero Header -->
+    <section class="max-w-[1200px] mx-auto px-6 sm:px-8 pt-14 pb-10 sm:pt-20 sm:pb-14 border-b border-zinc-200">
+      <div class="max-w-3xl">
+        <p id="hero-kicker" class="text-sm font-medium text-zinc-500 mb-4">
+          Interactive Stationery Collection · 디지털 인터랙티브 카드 아카이브
+        </p>
+        <h1
+          id="hero-title"
+          class="font-display text-balance text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-tight text-zinc-900 leading-[1.12]"
+        >
+          Curated Interactive Greeting Cards
+        </h1>
+        <p id="hero-subtitle-ko" class="mt-4 text-lg sm:text-xl font-medium text-zinc-800 leading-relaxed">
+          카드를 선택하면 해당 카드의 원본 디렉터리로 바로 이동합니다.
+        </p>
+        <p id="hero-subtitle-en" class="mt-2 text-base text-zinc-600 leading-relaxed max-w-2xl">
+          Select any card below to open its dedicated directory directly. Newly added card folders with an index.html appear here automatically.
+        </p>
+
+        <!-- Clean Unboxed Metadata Line -->
+        <div id="hero-meta" class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-zinc-500 tabular-nums"></div>
+      </div>
+    </section>
+
+    <!-- Collection Toolbar & Showcase Grid -->
+    <section id="collection" aria-label="Greeting card gallery" class="max-w-[1200px] mx-auto px-6 sm:px-8 py-10 sm:py-14">
+      <!-- Interactive Filter & Language Controls -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8">
+        <!-- Category Filter Tabs (Dynamically Updated Counts) -->
+        <div id="filter-group" role="group" aria-label="Filter by occasion" class="inline-flex flex-wrap items-center gap-1 p-1 bg-zinc-200/70 rounded-lg self-start"></div>
+
+        <!-- Language Focus Switcher -->
+        <div role="group" aria-label="Display language" class="inline-flex items-center gap-1 p-1 bg-zinc-200/70 rounded-lg self-start sm:self-auto">
+          <button
+            type="button"
+            data-lang="bilingual"
+            aria-pressed="true"
+            class="lang-btn min-h-[38px] px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 bg-white text-zinc-900 shadow-sm"
+          >
+            한/EN
+          </button>
+          <button
+            type="button"
+            data-lang="ko"
+            aria-pressed="false"
+            class="lang-btn min-h-[38px] px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 text-zinc-600 hover:text-zinc-900"
+          >
+            한국어
+          </button>
+          <button
+            type="button"
+            data-lang="en"
+            aria-pressed="false"
+            class="lang-btn min-h-[38px] px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 text-zinc-600 hover:text-zinc-900"
+          >
+            English
+          </button>
+        </div>
+      </div>
+
+      <!-- 2x2 Editorial Card Grid -->
+      <div id="card-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+
+      <!-- Empty State (Safety Guard) -->
+      <div id="empty-state" class="hidden py-16 text-center border border-zinc-200 rounded-2xl bg-white">
+        <p class="text-base font-medium text-zinc-900">No cards match the selected filter.</p>
+        <p class="mt-1 text-sm text-zinc-600">선택한 필터에 해당하는 카드가 없습니다.</p>
+        <button
+          type="button"
+          id="reset-filter-btn"
+          class="mt-5 min-h-[40px] px-4 py-2 text-sm font-medium text-white bg-zinc-900 rounded-lg hover:bg-zinc-800 transition-colors"
+        >
+          Show All Cards · 전체 보기
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quiet Directory Index Footer -->
+  <footer class="border-t border-zinc-200 bg-white">
+    <div class="max-w-[1200px] mx-auto px-6 sm:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-zinc-500">
+      <p id="footer-copy" class="text-zinc-600">
+        Atelier Cards · Interactive Stationery Archive
+      </p>
+      <div id="footer-links" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-mono"></div>
+    </div>
+  </footer>
+
+  <script>
+    const BASE_PREFIX = '../';
+
+    const FALLBACK_CARDS = [
+      {
+        id: 'birthday-en',
+        index: '01',
+        dir: 'birthday-en',
+        path: '/birthday-en/',
+        category: 'birthday',
+        occasionEn: 'Birthday',
+        occasionKo: '생일',
+        languageLabel: 'English',
+        titleEn: 'Aurora Glass — Birthday Card',
+        titleKo: '오로라 글래스 영문 생일카드',
+        descEn: 'Floating frosted glass card over a live watercolor aurora canvas with 3D tilt, celestial particles, and shareable QR gift details.',
+        descKo: '동적 수채화 오로라 캔버스 위에 떠 있는 프로스티드 글래스 영문 생일카드입니다. 3D 틸트, 빛 입자, QR 공유 기능을 담았습니다.',
+        image: 'src/assets/images/card_birthday_en_1796359465249.jpg',
+        imageAlt: 'Frosted glass birthday card over a pastel lavender and sky-blue watercolor aurora backdrop',
+        fallbackGradient: 'linear-gradient(135deg, #ede9fe 0%, #fce7f3 50%, #e0f2fe 100%)',
+        fallbackTone: '#4c1d95',
+      },
+      {
+        id: 'birthkr',
+        index: '02',
+        dir: 'birthkr',
+        path: '/birthkr/',
+        category: 'birthday',
+        occasionEn: 'Birthday',
+        occasionKo: '생일',
+        languageLabel: '한국어',
+        titleEn: 'Ethereal Aurora — Korean Edition',
+        titleKo: '수채화 오로라 유리 생일카드',
+        descEn: 'Korean editorial frosted glass birthday card pairing Noto Serif KR typography with cold-press watercolor paper grain and soft light trails.',
+        descKo: '수채화 오로라와 차분한 한글 세리프 타이포그래피가 어우러진 유리 질감의 한국어 생일카드입니다.',
+        image: 'src/assets/images/card_birthday_kr_1796359465173.jpg',
+        imageAlt: 'Iridescent frosted glass Korean birthday card resting above a pastel periwinkle and peach watercolor wash',
+        fallbackGradient: 'linear-gradient(135deg, #e0e7ff 0%, #ffedd5 52%, #f3e8ff 100%)',
+        fallbackTone: '#3730a3',
+      },
+      {
+        id: 'christmas-coupon',
+        index: '03',
+        dir: 'christmas-coupon',
+        path: '/christmas-coupon/',
+        category: 'christmas',
+        occasionEn: 'Christmas',
+        occasionKo: '크리스마스',
+        languageLabel: '한국어 / EN',
+        titleEn: 'Winter Special Envelope & Coupon',
+        titleKo: '크리스마스 벨벳 봉투 & 스페셜 쿠폰',
+        descEn: 'Crimson velvet envelope opening to reveal a winter holiday letter, interactive gift coupon with QR export, falling snow, and music box audio.',
+        descKo: '크림슨 벨벳 봉투를 열면 겨울 편지와 QR 선물 쿠폰, 눈꽃 애니메이션, 오르골 사운드가 펼쳐지는 크리스마스 카드입니다.',
+        image: 'src/assets/images/card_christmas_coupon_1796359465556.jpg',
+        imageAlt: 'Crimson velvet Christmas envelope sealed with gold wax on an emerald pine background',
+        fallbackGradient: 'linear-gradient(135deg, #0f2922 0%, #5c1623 55%, #09171e 100%)',
+        fallbackTone: '#f3e5ab',
+      },
+      {
+        id: 'christmas-popup',
+        index: '04',
+        dir: 'christmas-popup',
+        path: '/christmas-popup/',
+        category: 'christmas',
+        occasionEn: 'Christmas',
+        occasionKo: '크리스마스',
+        languageLabel: '한국어',
+        titleEn: '2.5D Fairy-Tale Christmas Popup',
+        titleKo: '동화풍 2.5D 크리스마스 팝업카드',
+        descEn: 'Interactive folding 2.5D paper-craft scene with layered snowdrifts, switchable atmospheric themes, gold foil accents, and custom message editing.',
+        descKo: '입체적으로 펼쳐지는 2.5D 종이 공예 팝업카드입니다. 테마 전환, 겹겹이 쌓인 눈더미, 메시지 편집 기능을 지원합니다.',
+        image: 'src/assets/images/card_christmas_popup_1796359464413.jpg',
+        imageAlt: 'Opened 2.5D pastel paper-craft Christmas pop-up card with snowy hills and gold foil stars',
+        fallbackGradient: 'linear-gradient(135deg, #fdfaf6 0%, #f9eaf2 50%, #dce7f7 100%)',
+        fallbackTone: '#8f6324',
+      },
+    ];
+
+    const COPY = {
+      bilingual: {
+        topCta: 'Browse Cards',
+        kicker: 'Interactive Stationery Collection · 디지털 인터랙티브 카드 아카이브',
+        title: 'Curated Interactive Greeting Cards',
+        subtitleKo: '카드를 선택하면 해당 카드의 원본 디렉터리로 바로 이동합니다.',
+        subtitleEn: 'Select any card below to open its dedicated directory directly. Newly added card folders appear here automatically.',
+        openLabel: 'Open directory · 디렉터리 열기',
+        footer: 'Atelier Cards · Interactive Stationery Archive',
+        meta: (count) => [`${count} Editions`, 'Auto-Discovered Directories', 'Korean & English'],
+        filterLabels: {
+          all: 'All · 전체',
+          birthday: 'Birthday · 생일',
+          christmas: 'Christmas · 크리스마스',
+          other: 'Special · 기타',
+        },
+      },
+      ko: {
+        topCta: '카드 둘러보기',
+        kicker: '디지털 인터랙티브 카드 아카이브',
+        title: '인터랙티브 디지털 카드 갤러리',
+        subtitleKo: '카드를 선택하면 해당 디렉터리로 바로 이동하며, 새 카드 폴더를 추가하면 목록이 자동으로 갱신됩니다.',
+        subtitleEn: '',
+        openLabel: '디렉터리 열기',
+        footer: 'Atelier Cards · 인터랙티브 카드 아카이브',
+        meta: (count) => [`총 ${count}종`, '새 카드 디렉터리 자동 감지', '원본 디렉터리 바로 연결'],
+        filterLabels: {
+          all: '전체',
+          birthday: '생일',
+          christmas: '크리스마스',
+          other: '기타',
+        },
+      },
+      en: {
+        topCta: 'Browse Cards',
+        kicker: 'Interactive Stationery Collection',
+        title: 'Curated Interactive Greeting Cards',
+        subtitleKo: '',
+        subtitleEn: 'Select any edition below to navigate directly into its dedicated directory. New card folders are detected automatically.',
+        openLabel: 'Open directory',
+        footer: 'Atelier Cards · Interactive Stationery Archive',
+        meta: (count) => [`${count} Editions`, 'Auto-Discovered Directories', 'Direct Directory Routes'],
+        filterLabels: {
+          all: 'All',
+          birthday: 'Birthday',
+          christmas: 'Christmas',
+          other: 'Special',
+        },
+      },
+    };
+
+    const SAFE_DIR_REGEX = /^[a-zA-Z0-9_-]+$/;
+    const SAFE_REL_PATH_REGEX = /^[a-zA-Z0-9._/-]+$/;
+
+    let cards = [...FALLBACK_CARDS];
+    let activeCategory = 'all';
+    let displayMode = 'bilingual';
+
+    const gridEl = document.getElementById('card-grid');
+    const emptyStateEl = document.getElementById('empty-state');
+    const filterGroupEl = document.getElementById('filter-group');
+    const topNavEl = document.getElementById('top-nav');
+    const footerLinksEl = document.getElementById('footer-links');
+    const langButtons = Array.from(document.querySelectorAll('.lang-btn'));
+
+    function toSafeCardHref(dir) {
+      if (typeof dir !== 'string' || !SAFE_DIR_REGEX.test(dir)) {
+        return '#collection';
+      }
+      return `${BASE_PREFIX}${encodeURIComponent(dir)}/`;
+    }
+
+    function toSafeImageUrl(relPath) {
+      if (
+        typeof relPath !== 'string' ||
+        !relPath ||
+        !SAFE_REL_PATH_REGEX.test(relPath) ||
+        relPath.includes('..')
+      ) {
+        return '';
+      }
+      const cleaned = relPath.replace(/^\/+/, '');
+      return `${BASE_PREFIX}${cleaned}`;
+    }
+
+    function createSeparator() {
+      const sep = document.createElement('span');
+      sep.setAttribute('aria-hidden', 'true');
+      sep.textContent = '·';
+      return sep;
+    }
+
+    function createSvgIcon(paths, width, height, className) {
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('width', String(width));
+      svg.setAttribute('height', String(height));
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '1.65');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      svg.setAttribute('aria-hidden', 'true');
+      if (className) svg.setAttribute('class', className);
+
+      for (const spec of paths) {
+        const el = document.createElementNS(svgNS, spec.tag);
+        for (const [k, v] of Object.entries(spec.attrs)) {
+          el.setAttribute(k, v);
+        }
+        svg.appendChild(el);
+      }
+      return svg;
+    }
+
+    function renderNavigationAndFooter() {
+      topNavEl.replaceChildren();
+      const navCards = cards.slice(0, 5);
+      for (const card of navCards) {
+        const a = document.createElement('a');
+        a.href = toSafeCardHref(card.dir);
+        a.className = 'nav-link hover:text-zinc-900 transition-colors whitespace-nowrap shrink-0';
+        a.textContent =
+          card.dir === 'birthday-en'
+            ? 'Birthday EN'
+            : card.dir === 'birthkr'
+            ? 'Birthday KR'
+            : card.dir === 'christmas-coupon'
+            ? 'Christmas Coupon'
+            : card.dir === 'christmas-popup'
+            ? 'Christmas Popup'
+            : card.dir;
+        topNavEl.appendChild(a);
+      }
+
+      footerLinksEl.replaceChildren();
+      for (const card of cards) {
+        const a = document.createElement('a');
+        a.href = toSafeCardHref(card.dir);
+        a.className = 'hover:text-zinc-900 transition-colors';
+        a.textContent = card.path;
+        footerLinksEl.appendChild(a);
+      }
+    }
+
+    function updateHeaderCopy() {
+      const t = COPY[displayMode];
+      document.getElementById('top-cta').textContent = t.topCta;
+      document.getElementById('hero-kicker').textContent = t.kicker;
+      document.getElementById('hero-title').textContent = t.title;
+
+      const koEl = document.getElementById('hero-subtitle-ko');
+      const enEl = document.getElementById('hero-subtitle-en');
+      koEl.textContent = t.subtitleKo;
+      koEl.classList.toggle('hidden', !t.subtitleKo);
+      enEl.textContent = t.subtitleEn;
+      enEl.classList.toggle('hidden', !t.subtitleEn);
+
+      const metaEl = document.getElementById('hero-meta');
+      metaEl.replaceChildren();
+      const items = t.meta(cards.length);
+      items.forEach((item, idx) => {
+        if (idx > 0) metaEl.appendChild(createSeparator());
+        const span = document.createElement('span');
+        span.textContent = item;
+        metaEl.appendChild(span);
+      });
+
+      document.getElementById('footer-copy').textContent = t.footer;
+    }
+
+    function renderFilters() {
+      const t = COPY[displayMode];
+      const counts = {
+        all: cards.length,
+        birthday: cards.filter((c) => c.category === 'birthday').length,
+        christmas: cards.filter((c) => c.category === 'christmas').length,
+        other: cards.filter((c) => c.category === 'other').length,
+      };
+
+      const visibleKeys = ['all', 'birthday', 'christmas'];
+      if (counts.other > 0) {
+        visibleKeys.push('other');
+      }
+      if (!visibleKeys.includes(activeCategory)) {
+        activeCategory = 'all';
+      }
+
+      filterGroupEl.replaceChildren();
+      for (const key of visibleKeys) {
+        const isActive = activeCategory === key;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.category = key;
+        btn.setAttribute('aria-pressed', String(isActive));
+        btn.className = isActive
+          ? 'min-h-[38px] px-3.5 py-1.5 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 bg-white text-zinc-900 shadow-sm'
+          : 'min-h-[38px] px-3.5 py-1.5 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 text-zinc-600 hover:text-zinc-900';
+
+        btn.appendChild(document.createTextNode(t.filterLabels[key] + ' '));
+        const countSpan = document.createElement('span');
+        countSpan.className = 'ml-1 text-xs text-zinc-500 tabular-nums';
+        countSpan.textContent = String(counts[key]);
+        btn.appendChild(countSpan);
+
+        btn.addEventListener('click', () => {
+          activeCategory = key;
+          renderFilters();
+          renderCards();
+        });
+
+        filterGroupEl.appendChild(btn);
+      }
+    }
+
+    function createCardElement(card) {
+      const t = COPY[displayMode];
+      const occasionText =
+        displayMode === 'ko'
+          ? card.occasionKo
+          : displayMode === 'en'
+          ? card.occasionEn
+          : `${card.occasionEn} / ${card.occasionKo}`;
+
+      const primaryTitle = displayMode === 'ko' ? card.titleKo : card.titleEn;
+      const secondaryTitle =
+        displayMode === 'bilingual' && card.titleKo !== card.titleEn ? card.titleKo : '';
+
+      const primaryDesc = displayMode === 'en' ? card.descEn : card.descKo;
+      const secondaryDesc =
+        displayMode === 'bilingual' && card.descEn !== card.descKo ? card.descEn : '';
+
+      const link = document.createElement('a');
+      link.href = toSafeCardHref(card.dir);
+      link.className =
+        'card-tile group flex flex-col bg-white border border-zinc-200 rounded-2xl overflow-hidden focus-visible:outline-none';
+      link.setAttribute('aria-label', `${primaryTitle} (${card.path})`);
+
+      // Artwork frame with resilient CSS fallback
+      const mediaWrap = document.createElement('div');
+      mediaWrap.className =
+        'relative aspect-[4/3] w-full overflow-hidden border-b border-zinc-200/80';
+      mediaWrap.style.background =
+        card.fallbackGradient || 'linear-gradient(135deg, #f4f4f5 0%, #e4e4e7 100%)';
+
+      const fallbackBox = document.createElement('div');
+      fallbackBox.className =
+        'absolute inset-0 flex flex-col items-center justify-center p-6 text-center select-none';
+      fallbackBox.setAttribute('aria-hidden', 'true');
+      fallbackBox.style.color = card.fallbackTone || '#27272a';
+
+      fallbackBox.appendChild(
+        createSvgIcon(
+          [
+            { tag: 'rect', attrs: { x: '3', y: '5', width: '18', height: '14', rx: '2' } },
+            { tag: 'path', attrs: { d: 'M3 7l9 6 9-6' } },
+          ],
+          28,
+          28,
+          'opacity-70 mb-2'
+        )
+      );
+
+      const fallbackTitle = document.createElement('span');
+      fallbackTitle.className = 'font-display text-lg font-medium opacity-85 max-w-[80%]';
+      fallbackTitle.textContent = card.titleEn;
+      fallbackBox.appendChild(fallbackTitle);
+      mediaWrap.appendChild(fallbackBox);
+
+      const safeImgUrl = toSafeImageUrl(card.image);
+      if (safeImgUrl) {
+        const img = document.createElement('img');
+        img.src = safeImgUrl;
+        img.alt = card.imageAlt || card.titleEn;
+        img.referrerPolicy = 'no-referrer';
+        img.loading = 'eager';
+        img.className = 'card-artwork relative z-10 w-full h-full object-cover';
+        img.addEventListener('error', () => {
+          img.style.display = 'none';
+        });
+        mediaWrap.appendChild(img);
+      }
+
+      link.appendChild(mediaWrap);
+
+      // Card Content
+      const body = document.createElement('div');
+      body.className = 'flex flex-col flex-1 p-6 sm:p-7';
+
+      const metaRow = document.createElement('div');
+      metaRow.className =
+        'flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-zinc-500 tabular-nums';
+
+      const idxSpan = document.createElement('span');
+      idxSpan.className = 'font-medium text-zinc-700';
+      idxSpan.textContent = card.index;
+      metaRow.appendChild(idxSpan);
+
+      metaRow.appendChild(createSeparator());
+      const occSpan = document.createElement('span');
+      occSpan.textContent = occasionText;
+      metaRow.appendChild(occSpan);
+
+      metaRow.appendChild(createSeparator());
+      const langSpan = document.createElement('span');
+      langSpan.textContent = card.languageLabel;
+      metaRow.appendChild(langSpan);
+
+      metaRow.appendChild(createSeparator());
+      const pathSpan = document.createElement('span');
+      pathSpan.className = 'font-mono text-zinc-500';
+      pathSpan.textContent = card.path;
+      metaRow.appendChild(pathSpan);
+
+      body.appendChild(metaRow);
+
+      const h2 = document.createElement('h2');
+      h2.className =
+        'mt-3 font-display text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-zinc-900 leading-snug group-hover:text-[#be123c] transition-colors';
+      h2.textContent = primaryTitle;
+      body.appendChild(h2);
+
+      if (secondaryTitle) {
+        const subTitle = document.createElement('p');
+        subTitle.className = 'mt-1 text-sm font-medium text-zinc-700';
+        subTitle.textContent = secondaryTitle;
+        body.appendChild(subTitle);
+      }
+
+      const descP = document.createElement('p');
+      descP.className = 'mt-3 text-sm text-zinc-600 leading-relaxed';
+      descP.textContent = primaryDesc;
+      body.appendChild(descP);
+
+      if (secondaryDesc) {
+        const descSecondary = document.createElement('p');
+        descSecondary.className = 'mt-2 text-xs sm:text-[13px] text-zinc-500 leading-relaxed';
+        descSecondary.textContent = secondaryDesc;
+        body.appendChild(descSecondary);
+      }
+
+      const ctaRow = document.createElement('div');
+      ctaRow.className =
+        'mt-auto pt-6 flex items-center justify-between border-t border-zinc-100 text-sm font-medium text-zinc-900';
+
+      const ctaText = document.createElement('span');
+      ctaText.textContent = t.openLabel;
+      ctaRow.appendChild(ctaText);
+
+      ctaRow.appendChild(
+        createSvgIcon(
+          [
+            { tag: 'path', attrs: { d: 'M5 12h14' } },
+            { tag: 'path', attrs: { d: 'm12 5 7 7-7 7' } },
+          ],
+          18,
+          18,
+          'card-arrow text-zinc-500 group-hover:text-[#be123c]'
+        )
+      );
+
+      body.appendChild(ctaRow);
+      link.appendChild(body);
+      return link;
+    }
+
+    function renderCards() {
+      const filtered =
+        activeCategory === 'all'
+          ? cards
+          : cards.filter((card) => card.category === activeCategory);
+
+      gridEl.replaceChildren();
+
+      if (filtered.length === 0) {
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+      const fragment = document.createDocumentFragment();
+      for (const card of filtered) {
+        fragment.appendChild(createCardElement(card));
+      }
+      gridEl.appendChild(fragment);
+    }
+
+    function renderAll() {
+      renderNavigationAndFooter();
+      updateHeaderCopy();
+      renderFilters();
+      renderCards();
+    }
+
+    function setActiveButtonState(buttons, predicate) {
+      for (const btn of buttons) {
+        const isActive = predicate(btn);
+        btn.setAttribute('aria-pressed', String(isActive));
+        btn.classList.toggle('bg-white', isActive);
+        btn.classList.toggle('text-zinc-900', isActive);
+        btn.classList.toggle('shadow-sm', isActive);
+        btn.classList.toggle('text-zinc-600', !isActive);
+      }
+    }
+
+    async function syncCardsFromServer() {
+      try {
+        const response = await fetch(`${BASE_PREFIX}api/cards`, {
+          cache: 'no-store',
+        });
+        if (!response.ok) return;
+        const data = await response.json();
+        if (Array.isArray(data.cards) && data.cards.length > 0) {
+          const nextJson = JSON.stringify(data.cards);
+          if (nextJson !== JSON.stringify(cards)) {
+            cards = data.cards;
+            renderAll();
+          }
+        }
+      } catch {
+        // Static fallback remains active when opened without the Node server
+      }
+    }
+
+    langButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        displayMode = btn.dataset.lang || 'bilingual';
+        setActiveButtonState(langButtons, (item) => item === btn);
+        updateHeaderCopy();
+        renderFilters();
+        renderCards();
+      });
+    });
+
+    document.getElementById('reset-filter-btn').addEventListener('click', () => {
+      activeCategory = 'all';
+      renderFilters();
+      renderCards();
+    });
+
+    // Automatically refresh list when returning to the tab
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        syncCardsFromServer();
+      }
+    });
+
+    renderAll();
+    syncCardsFromServer();
+  </script>
+</body>
+</html>
